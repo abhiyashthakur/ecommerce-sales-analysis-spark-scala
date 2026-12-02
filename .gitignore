@@ -6,3 +6,4 @@ target/
 spark-warehouse/
 metastore_db/
 derby.log
+/arya.pem
