@@ -7,3 +7,5 @@ spark-warehouse/
 metastore_db/
 derby.log
 /arya.pem
+__pycache__/
+*.py[cod]

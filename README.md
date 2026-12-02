@@ -75,6 +75,14 @@ redirects to HTTPS. For a public deployment, allow inbound TCP ports 80
 rules, and restrict SSH to administrator IPs. Do not expose the Spark
 application or its data processing services to the public internet.
 
+### Private Spark presenter panel
+
+The `/panel/` presenter panel is protected by Nginx HTTP Basic Authentication.
+Its Python backend listens only on `127.0.0.1:8765` and can start only the
+fixed `sbt run` sales-analysis job; it accepts no shell commands. The panel
+displays the job status and output. Create the Nginx password file on the VPS
+and keep credentials out of Git and this repository.
+
 ## Dataset and example results
 
 The 300 fictional rows cover January-December 2024. Each row represents one

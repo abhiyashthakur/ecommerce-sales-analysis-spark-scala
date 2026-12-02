@@ -1,0 +1,22 @@
+[Unit]
+Description=Private Spark demo panel backend
+After=network.target
+
+[Service]
+Type=simple
+User=arya
+Group=arya
+WorkingDirectory=/home/arya/ecommerce-sales-analysis-spark-scala
+Environment=SPARK_PROJECT_DIR=/home/arya/ecommerce-sales-analysis-spark-scala
+Environment=SPARK_LOCAL_IP=127.0.0.1
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/usr/bin/python3 /home/arya/ecommerce-sales-analysis-spark-scala/panel/server.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
