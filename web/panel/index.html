@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7f6f2">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Spark Demo Panel — Market Day</title>
+    <link rel="icon" type="image/svg+xml" href="/market-day-logo.svg">
+    <link rel="stylesheet" href="panel.css">
+    <script src="panel.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Market Day storefront">
+        <img src="/market-day-logo.svg" alt="" aria-hidden="true">
+        <span>market day<span class="period">.</span></span>
+      </a>
+      <a class="store-link" href="/">View storefront <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="panel">
+      <p class="eyebrow">Private presenter panel</p>
+      <h1>Run the Spark demo.</h1>
+      <p class="intro">Start the Scala sales analysis on this Azure VM and follow its output below.</p>
+
+      <section class="run-card" aria-labelledby="job-heading">
+        <div class="job-info">
+          <div class="spark-symbol" aria-hidden="true">✳</div>
+          <div>
+            <h2 id="job-heading">E-commerce sales analysis</h2>
+            <p>Apache Spark 3.5.1 <span aria-hidden="true">·</span> Scala 2.12 <span aria-hidden="true">·</span> Local mode</p>
+          </div>
+        </div>
+        <button id="run-button" class="run-button" type="button">Run analysis <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="output-card" aria-labelledby="output-heading">
+        <div class="output-header">
+          <div>
+            <p class="eyebrow">Execution output</p>
+            <h2 id="output-heading">Spark console</h2>
+          </div>
+          <span id="run-status" class="status-badge" role="status" aria-live="polite">Ready</span>
+        </div>
+        <pre id="output" class="terminal" role="log" aria-live="polite">Ready to run. The job will analyze the included 300-row sales CSV.</pre>
+        <p id="panel-error" class="error-message" role="alert" hidden></p>
+      </section>
+
+      <p class="security-note">This panel only runs the fixed analysis; it does not accept shell commands or process payments.</p>
+    </main>
+  </body>
+</html>
