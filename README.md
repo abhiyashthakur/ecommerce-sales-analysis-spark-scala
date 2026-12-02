@@ -53,6 +53,24 @@ project, allow dependency resolution, and run `com.example.sales.Main`. Keep
 `data/sales_data.csv` as the working-directory-relative default input, or pass
 its path as a program argument.
 
+## Website demo
+
+The `web/` directory contains a responsive, static storefront demo with
+product search, category filters, sorting, and a shopping bag saved in the
+browser. Checkout is intentionally a demo interaction only; it does not take
+payments or collect customer details.
+
+Serve it locally with Python:
+
+```bash
+python3 -m http.server 8000 --directory web
+```
+
+Then open `http://localhost:8000`. For a public deployment, serve the `web/`
+files through a web server on the VPS and allow only the required web port in
+the Azure network rules. Do not expose the Spark application or its data
+processing services to the public internet.
+
 ## Dataset and example results
 
 The 300 fictional rows cover January-December 2024. Each row represents one
