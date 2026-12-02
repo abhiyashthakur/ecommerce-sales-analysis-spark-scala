@@ -60,16 +60,20 @@ product search, category filters, sorting, and a shopping bag saved in the
 browser. Checkout is intentionally a demo interaction only; it does not take
 payments or collect customer details.
 
+Live demo: <https://marketday-store.centralindia.cloudapp.azure.com>
+
 Serve it locally with Python:
 
 ```bash
 python3 -m http.server 8000 --directory web
 ```
 
-Then open `http://localhost:8000`. For a public deployment, serve the `web/`
-files through a web server on the VPS and allow only the required web port in
-the Azure network rules. Do not expose the Spark application or its data
-processing services to the public internet.
+Then open `http://localhost:8000`. The public demo is served by Nginx on an
+Azure VPS with a Let's Encrypt certificate and automatic renewal; HTTP
+redirects to HTTPS. For a public deployment, allow inbound TCP ports 80
+(certificate validation and redirect) and 443 (HTTPS) in the Azure network
+rules, and restrict SSH to administrator IPs. Do not expose the Spark
+application or its data processing services to the public internet.
 
 ## Dataset and example results
 
