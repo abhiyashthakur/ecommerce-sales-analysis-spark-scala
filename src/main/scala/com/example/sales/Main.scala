@@ -27,6 +27,7 @@ object Main {
     val spark = SparkSession.builder()
       .appName("E-Commerce Sales Analysis")
       .master(sys.props.getOrElse("spark.master", "local[*]"))
+      .config("spark.ui.bindAddress", sys.props.getOrElse("spark.ui.bindAddress", "127.0.0.1"))
       .getOrCreate()
 
     spark.sparkContext.setLogLevel("WARN")
