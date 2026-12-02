@@ -1,0 +1,5 @@
+flowchart TD
+    A["CSV Dataset<br/>data/sales_data.csv"] --> B["Spark Session<br/>Scala application"]
+    B --> C["DataFrame Processing<br/>schema · date parsing · validation"]
+    C --> D["Aggregation & Analysis<br/>DataFrame API + Spark SQL"]
+    D --> E["Reports and Insights<br/>KPIs · rankings · monthly trend"]

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650" role="img" aria-labelledby="title description">
+  <title id="title">E-Commerce Sales Analysis Architecture</title>
+  <desc id="description">CSV dataset flows through a Spark session, DataFrame processing, aggregation and analysis, and reports and insights.</desc>
+  <defs>
+    <linearGradient id="box" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#f8fbff"/>
+      <stop offset="1" stop-color="#e7f0ff"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#355b8c"/>
+    </marker>
+    <style>
+      .box { fill: url(#box); stroke: #355b8c; stroke-width: 2.5; rx: 18; }
+      .title { font: 700 22px Arial, sans-serif; fill: #183153; }
+      .detail { font: 16px Arial, sans-serif; fill: #34495e; }
+      .arrow { stroke: #355b8c; stroke-width: 3; marker-end: url(#arrow); }
+      .heading { font: 700 29px Arial, sans-serif; fill: #17365d; }
+    </style>
+  </defs>
+  <rect width="1000" height="650" fill="#ffffff"/>
+  <text x="500" y="52" text-anchor="middle" class="heading">E-Commerce Sales Analysis Architecture</text>
+
+  <rect x="200" y="85" width="600" height="82" class="box"/>
+  <text x="500" y="119" text-anchor="middle" class="title">CSV Dataset</text>
+  <text x="500" y="145" text-anchor="middle" class="detail">data/sales_data.csv · 300 synthetic order records</text>
+
+  <line x1="500" y1="169" x2="500" y2="205" class="arrow"/>
+  <rect x="200" y="211" width="600" height="82" class="box"/>
+  <text x="500" y="245" text-anchor="middle" class="title">Spark Session</text>
+  <text x="500" y="271" text-anchor="middle" class="detail">Scala application entry point · local Spark mode</text>
+
+  <line x1="500" y1="295" x2="500" y2="331" class="arrow"/>
+  <rect x="200" y="337" width="600" height="82" class="box"/>
+  <text x="500" y="371" text-anchor="middle" class="title">DataFrame Processing</text>
+  <text x="500" y="397" text-anchor="middle" class="detail">Explicit schema · date parsing · validation</text>
+
+  <line x1="500" y1="421" x2="500" y2="457" class="arrow"/>
+  <rect x="200" y="463" width="600" height="82" class="box"/>
+  <text x="500" y="497" text-anchor="middle" class="title">Aggregation &amp; Analysis</text>
+  <text x="500" y="523" text-anchor="middle" class="detail">DataFrame transformations · Spark SQL · KPI calculations</text>
+
+  <line x1="500" y1="547" x2="500" y2="583" class="arrow"/>
+  <rect x="200" y="589" width="600" height="48" class="box"/>
+  <text x="500" y="620" text-anchor="middle" class="title">Reports and Insights</text>
+</svg>
