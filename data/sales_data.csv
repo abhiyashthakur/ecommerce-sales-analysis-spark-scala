@@ -1,0 +1,301 @@
+OrderID,OrderDate,CustomerID,ProductName,Category,Quantity,UnitPrice,Revenue,City
+ORD0001,2024-01-07,CUST0097,Desk Lamp,Home & Kitchen,2,34.99,69.98,Delhi
+ORD0002,2024-01-19,CUST0011,USB-C Charger,Electronics,1,19.99,19.99,Chennai
+ORD0003,2024-01-23,CUST0126,USB-C Charger,Electronics,1,19.99,19.99,Hyderabad
+ORD0004,2024-01-25,CUST0051,Data Science Handbook,Books,1,45.00,45.00,Kolkata
+ORD0005,2024-01-27,CUST0015,Bluetooth Headphones,Electronics,2,69.99,139.98,Kolkata
+ORD0006,2024-01-21,CUST0089,Bluetooth Headphones,Electronics,1,69.99,69.99,Delhi
+ORD0007,2024-01-19,CUST0018,Stainless Water Bottle,Home & Kitchen,2,25.00,50.00,Delhi
+ORD0008,2024-01-20,CUST0037,Bluetooth Headphones,Electronics,2,69.99,139.98,Pune
+ORD0009,2024-01-04,CUST0044,Cotton T-Shirt,Clothing,4,18.50,74.00,Lucknow
+ORD0010,2024-01-25,CUST0019,Stainless Water Bottle,Home & Kitchen,2,25.00,50.00,Delhi
+ORD0011,2024-01-24,CUST0060,Bluetooth Headphones,Electronics,1,69.99,69.99,Bengaluru
+ORD0012,2024-01-09,CUST0022,USB-C Charger,Electronics,1,19.99,19.99,Ahmedabad
+ORD0013,2024-01-03,CUST0017,Desk Lamp,Home & Kitchen,1,34.99,34.99,Lucknow
+ORD0014,2024-01-28,CUST0061,Denim Jeans,Clothing,3,49.50,148.50,Lucknow
+ORD0015,2024-01-04,CUST0084,Python Programming Guide,Books,2,32.00,64.00,Chennai
+ORD0016,2024-01-10,CUST0032,Wireless Mouse,Electronics,2,24.99,49.98,Pune
+ORD0017,2024-01-12,CUST0041,Stainless Water Bottle,Home & Kitchen,2,25.00,50.00,Jaipur
+ORD0018,2024-01-28,CUST0126,Wireless Mouse,Electronics,2,24.99,49.98,Delhi
+ORD0019,2024-01-26,CUST0147,Wireless Mouse,Electronics,2,24.99,49.98,Ahmedabad
+ORD0020,2024-01-08,CUST0027,USB-C Charger,Electronics,1,19.99,19.99,Jaipur
+ORD0021,2024-01-26,CUST0035,Desk Lamp,Home & Kitchen,1,34.99,34.99,Chennai
+ORD0022,2024-01-23,CUST0077,Ceramic Mug Set,Home & Kitchen,1,22.00,22.00,Hyderabad
+ORD0023,2024-01-12,CUST0057,Desk Lamp,Home & Kitchen,4,34.99,139.96,Delhi
+ORD0024,2024-01-31,CUST0029,Wireless Mouse,Electronics,3,24.99,74.97,Ahmedabad
+ORD0025,2024-01-01,CUST0113,Smart Watch,Electronics,1,119.99,119.99,Delhi
+ORD0026,2024-02-13,CUST0031,Python Programming Guide,Books,4,32.00,128.00,Lucknow
+ORD0027,2024-02-09,CUST0076,Cotton T-Shirt,Clothing,1,18.50,18.50,Ahmedabad
+ORD0028,2024-02-03,CUST0019,Cotton T-Shirt,Clothing,1,18.50,18.50,Chennai
+ORD0029,2024-02-24,CUST0060,Python Programming Guide,Books,3,32.00,96.00,Ahmedabad
+ORD0030,2024-02-17,CUST0017,Ceramic Mug Set,Home & Kitchen,1,22.00,22.00,Chennai
+ORD0031,2024-02-01,CUST0023,Running Shoes,Clothing,1,74.00,74.00,Ahmedabad
+ORD0032,2024-02-08,CUST0031,Bluetooth Headphones,Electronics,2,69.99,139.98,Mumbai
+ORD0033,2024-02-21,CUST0036,Bluetooth Headphones,Electronics,2,69.99,139.98,Kolkata
+ORD0034,2024-02-12,CUST0100,Resistance Bands,Sports,4,16.99,67.96,Chennai
+ORD0035,2024-02-14,CUST0114,Denim Jeans,Clothing,1,49.50,49.50,Ahmedabad
+ORD0036,2024-02-06,CUST0124,Yoga Mat,Sports,3,29.99,89.97,Pune
+ORD0037,2024-02-20,CUST0016,Denim Jeans,Clothing,2,49.50,99.00,Kolkata
+ORD0038,2024-02-26,CUST0110,Denim Jeans,Clothing,4,49.50,198.00,Jaipur
+ORD0039,2024-02-25,CUST0013,USB-C Charger,Electronics,1,19.99,19.99,Bengaluru
+ORD0040,2024-02-25,CUST0039,Running Shoes,Clothing,1,74.00,74.00,Pune
+ORD0041,2024-02-05,CUST0107,Smart Watch,Electronics,2,119.99,239.98,Ahmedabad
+ORD0042,2024-02-20,CUST0097,Resistance Bands,Sports,2,16.99,33.98,Mumbai
+ORD0043,2024-02-21,CUST0061,Smart Watch,Electronics,1,119.99,119.99,Jaipur
+ORD0044,2024-02-13,CUST0024,Ceramic Mug Set,Home & Kitchen,4,22.00,88.00,Delhi
+ORD0045,2024-02-04,CUST0112,Running Shoes,Clothing,1,74.00,74.00,Hyderabad
+ORD0046,2024-02-15,CUST0128,Running Shoes,Clothing,1,74.00,74.00,Hyderabad
+ORD0047,2024-02-16,CUST0015,Stainless Water Bottle,Home & Kitchen,4,25.00,100.00,Lucknow
+ORD0048,2024-02-17,CUST0011,USB-C Charger,Electronics,1,19.99,19.99,Chennai
+ORD0049,2024-02-01,CUST0095,Cotton T-Shirt,Clothing,1,18.50,18.50,Delhi
+ORD0050,2024-02-07,CUST0040,Denim Jeans,Clothing,1,49.50,49.50,Lucknow
+ORD0051,2024-03-27,CUST0014,Wireless Mouse,Electronics,1,24.99,24.99,Pune
+ORD0052,2024-03-20,CUST0023,Data Science Handbook,Books,3,45.00,135.00,Ahmedabad
+ORD0053,2024-03-12,CUST0122,Data Science Handbook,Books,1,45.00,45.00,Pune
+ORD0054,2024-03-02,CUST0048,Ceramic Mug Set,Home & Kitchen,1,22.00,22.00,Hyderabad
+ORD0055,2024-03-05,CUST0042,Cotton T-Shirt,Clothing,2,18.50,37.00,Hyderabad
+ORD0056,2024-03-04,CUST0118,Ceramic Mug Set,Home & Kitchen,2,22.00,44.00,Chennai
+ORD0057,2024-03-28,CUST0009,Wireless Mouse,Electronics,3,24.99,74.97,Mumbai
+ORD0058,2024-03-12,CUST0012,Running Shoes,Clothing,3,74.00,222.00,Hyderabad
+ORD0059,2024-03-13,CUST0140,Ceramic Mug Set,Home & Kitchen,1,22.00,22.00,Chennai
+ORD0060,2024-03-08,CUST0019,Resistance Bands,Sports,3,16.99,50.97,Bengaluru
+ORD0061,2024-03-20,CUST0016,Resistance Bands,Sports,1,16.99,16.99,Mumbai
+ORD0062,2024-03-13,CUST0043,Laptop Stand,Electronics,1,39.99,39.99,Jaipur
+ORD0063,2024-03-14,CUST0003,Desk Lamp,Home & Kitchen,3,34.99,104.97,Chennai
+ORD0064,2024-03-24,CUST0110,Bluetooth Headphones,Electronics,1,69.99,69.99,Jaipur
+ORD0065,2024-03-15,CUST0089,Resistance Bands,Sports,2,16.99,33.98,Delhi
+ORD0066,2024-03-03,CUST0021,Data Science Handbook,Books,1,45.00,45.00,Ahmedabad
+ORD0067,2024-03-26,CUST0053,Smart Watch,Electronics,2,119.99,239.98,Jaipur
+ORD0068,2024-03-21,CUST0007,USB-C Charger,Electronics,4,19.99,79.96,Jaipur
+ORD0069,2024-03-14,CUST0075,Cotton T-Shirt,Clothing,2,18.50,37.00,Chennai
+ORD0070,2024-03-03,CUST0004,Ceramic Mug Set,Home & Kitchen,1,22.00,22.00,Pune
+ORD0071,2024-03-07,CUST0051,Laptop Stand,Electronics,1,39.99,39.99,Jaipur
+ORD0072,2024-03-13,CUST0023,Wireless Mouse,Electronics,1,24.99,24.99,Hyderabad
+ORD0073,2024-03-18,CUST0063,Smart Watch,Electronics,2,119.99,239.98,Chennai
+ORD0074,2024-03-22,CUST0134,Python Programming Guide,Books,1,32.00,32.00,Mumbai
+ORD0075,2024-03-06,CUST0035,Wireless Mouse,Electronics,2,24.99,49.98,Delhi
+ORD0076,2024-04-10,CUST0086,Python Programming Guide,Books,2,32.00,64.00,Delhi
+ORD0077,2024-04-29,CUST0087,USB-C Charger,Electronics,1,19.99,19.99,Hyderabad
+ORD0078,2024-04-16,CUST0054,USB-C Charger,Electronics,1,19.99,19.99,Lucknow
+ORD0079,2024-04-20,CUST0082,Running Shoes,Clothing,3,74.00,222.00,Ahmedabad
+ORD0080,2024-04-29,CUST0023,Denim Jeans,Clothing,1,49.50,49.50,Bengaluru
+ORD0081,2024-04-19,CUST0134,Ceramic Mug Set,Home & Kitchen,2,22.00,44.00,Ahmedabad
+ORD0082,2024-04-29,CUST0065,Running Shoes,Clothing,2,74.00,148.00,Bengaluru
+ORD0083,2024-04-28,CUST0051,Wireless Mouse,Electronics,1,24.99,24.99,Mumbai
+ORD0084,2024-04-07,CUST0096,Running Shoes,Clothing,1,74.00,74.00,Ahmedabad
+ORD0085,2024-04-14,CUST0013,Denim Jeans,Clothing,3,49.50,148.50,Kolkata
+ORD0086,2024-04-09,CUST0132,Bluetooth Headphones,Electronics,2,69.99,139.98,Delhi
+ORD0087,2024-04-03,CUST0113,Cotton T-Shirt,Clothing,2,18.50,37.00,Kolkata
+ORD0088,2024-04-16,CUST0118,Denim Jeans,Clothing,4,49.50,198.00,Delhi
+ORD0089,2024-04-30,CUST0108,Ceramic Mug Set,Home & Kitchen,2,22.00,44.00,Delhi
+ORD0090,2024-04-05,CUST0031,Ceramic Mug Set,Home & Kitchen,1,22.00,22.00,Delhi
+ORD0091,2024-04-22,CUST0146,Desk Lamp,Home & Kitchen,2,34.99,69.98,Pune
+ORD0092,2024-04-01,CUST0128,Running Shoes,Clothing,2,74.00,148.00,Jaipur
+ORD0093,2024-04-16,CUST0072,Desk Lamp,Home & Kitchen,2,34.99,69.98,Bengaluru
+ORD0094,2024-04-12,CUST0080,Laptop Stand,Electronics,1,39.99,39.99,Lucknow
+ORD0095,2024-04-16,CUST0007,USB-C Charger,Electronics,2,19.99,39.98,Kolkata
+ORD0096,2024-04-08,CUST0138,Wireless Mouse,Electronics,3,24.99,74.97,Hyderabad
+ORD0097,2024-04-16,CUST0079,USB-C Charger,Electronics,2,19.99,39.98,Chennai
+ORD0098,2024-04-17,CUST0074,Wireless Mouse,Electronics,2,24.99,49.98,Kolkata
+ORD0099,2024-04-13,CUST0031,Smart Watch,Electronics,1,119.99,119.99,Ahmedabad
+ORD0100,2024-04-28,CUST0029,Data Science Handbook,Books,2,45.00,90.00,Kolkata
+ORD0101,2024-05-10,CUST0048,USB-C Charger,Electronics,2,19.99,39.98,Jaipur
+ORD0102,2024-05-06,CUST0146,Running Shoes,Clothing,1,74.00,74.00,Hyderabad
+ORD0103,2024-05-27,CUST0040,USB-C Charger,Electronics,1,19.99,19.99,Chennai
+ORD0104,2024-05-14,CUST0014,Data Science Handbook,Books,2,45.00,90.00,Ahmedabad
+ORD0105,2024-05-01,CUST0054,Bluetooth Headphones,Electronics,4,69.99,279.96,Delhi
+ORD0106,2024-05-28,CUST0038,Wireless Mouse,Electronics,4,24.99,99.96,Bengaluru
+ORD0107,2024-05-08,CUST0026,Stainless Water Bottle,Home & Kitchen,1,25.00,25.00,Ahmedabad
+ORD0108,2024-05-21,CUST0125,Cotton T-Shirt,Clothing,1,18.50,18.50,Kolkata
+ORD0109,2024-05-18,CUST0133,Yoga Mat,Sports,1,29.99,29.99,Ahmedabad
+ORD0110,2024-05-23,CUST0146,Yoga Mat,Sports,1,29.99,29.99,Hyderabad
+ORD0111,2024-05-11,CUST0005,Desk Lamp,Home & Kitchen,1,34.99,34.99,Lucknow
+ORD0112,2024-05-31,CUST0020,Denim Jeans,Clothing,1,49.50,49.50,Delhi
+ORD0113,2024-05-03,CUST0077,Wireless Mouse,Electronics,3,24.99,74.97,Jaipur
+ORD0114,2024-05-14,CUST0002,Cotton T-Shirt,Clothing,1,18.50,18.50,Bengaluru
+ORD0115,2024-05-30,CUST0040,Python Programming Guide,Books,1,32.00,32.00,Ahmedabad
+ORD0116,2024-05-02,CUST0003,Smart Watch,Electronics,1,119.99,119.99,Kolkata
+ORD0117,2024-05-21,CUST0133,Resistance Bands,Sports,2,16.99,33.98,Chennai
+ORD0118,2024-05-28,CUST0049,Wireless Mouse,Electronics,2,24.99,49.98,Kolkata
+ORD0119,2024-05-25,CUST0141,Stainless Water Bottle,Home & Kitchen,1,25.00,25.00,Jaipur
+ORD0120,2024-05-20,CUST0104,Desk Lamp,Home & Kitchen,4,34.99,139.96,Bengaluru
+ORD0121,2024-05-15,CUST0093,Bluetooth Headphones,Electronics,3,69.99,209.97,Mumbai
+ORD0122,2024-05-15,CUST0123,Bluetooth Headphones,Electronics,2,69.99,139.98,Pune
+ORD0123,2024-05-21,CUST0056,USB-C Charger,Electronics,1,19.99,19.99,Lucknow
+ORD0124,2024-05-20,CUST0033,Running Shoes,Clothing,1,74.00,74.00,Pune
+ORD0125,2024-05-10,CUST0106,USB-C Charger,Electronics,1,19.99,19.99,Bengaluru
+ORD0126,2024-06-16,CUST0115,Stainless Water Bottle,Home & Kitchen,3,25.00,75.00,Pune
+ORD0127,2024-06-11,CUST0136,USB-C Charger,Electronics,4,19.99,79.96,Jaipur
+ORD0128,2024-06-02,CUST0117,Yoga Mat,Sports,1,29.99,29.99,Pune
+ORD0129,2024-06-10,CUST0040,Running Shoes,Clothing,3,74.00,222.00,Jaipur
+ORD0130,2024-06-06,CUST0062,Bluetooth Headphones,Electronics,1,69.99,69.99,Ahmedabad
+ORD0131,2024-06-22,CUST0008,Bluetooth Headphones,Electronics,1,69.99,69.99,Kolkata
+ORD0132,2024-06-09,CUST0041,Wireless Mouse,Electronics,2,24.99,49.98,Kolkata
+ORD0133,2024-06-23,CUST0019,Ceramic Mug Set,Home & Kitchen,1,22.00,22.00,Lucknow
+ORD0134,2024-06-18,CUST0029,Cotton T-Shirt,Clothing,2,18.50,37.00,Pune
+ORD0135,2024-06-27,CUST0068,Bluetooth Headphones,Electronics,1,69.99,69.99,Hyderabad
+ORD0136,2024-06-26,CUST0007,Stainless Water Bottle,Home & Kitchen,2,25.00,50.00,Pune
+ORD0137,2024-06-29,CUST0030,Yoga Mat,Sports,2,29.99,59.98,Bengaluru
+ORD0138,2024-06-24,CUST0132,Bluetooth Headphones,Electronics,3,69.99,209.97,Bengaluru
+ORD0139,2024-06-13,CUST0139,Running Shoes,Clothing,4,74.00,296.00,Jaipur
+ORD0140,2024-06-24,CUST0030,Ceramic Mug Set,Home & Kitchen,1,22.00,22.00,Pune
+ORD0141,2024-06-02,CUST0021,Ceramic Mug Set,Home & Kitchen,1,22.00,22.00,Ahmedabad
+ORD0142,2024-06-13,CUST0045,Desk Lamp,Home & Kitchen,2,34.99,69.98,Mumbai
+ORD0143,2024-06-22,CUST0010,Data Science Handbook,Books,2,45.00,90.00,Bengaluru
+ORD0144,2024-06-19,CUST0135,Cotton T-Shirt,Clothing,2,18.50,37.00,Ahmedabad
+ORD0145,2024-06-13,CUST0020,Cotton T-Shirt,Clothing,1,18.50,18.50,Delhi
+ORD0146,2024-06-21,CUST0025,USB-C Charger,Electronics,1,19.99,19.99,Hyderabad
+ORD0147,2024-06-10,CUST0035,Desk Lamp,Home & Kitchen,1,34.99,34.99,Pune
+ORD0148,2024-06-16,CUST0053,Desk Lamp,Home & Kitchen,3,34.99,104.97,Jaipur
+ORD0149,2024-06-30,CUST0029,Laptop Stand,Electronics,1,39.99,39.99,Lucknow
+ORD0150,2024-06-18,CUST0027,Denim Jeans,Clothing,3,49.50,148.50,Mumbai
+ORD0151,2024-07-20,CUST0045,Yoga Mat,Sports,1,29.99,29.99,Delhi
+ORD0152,2024-07-11,CUST0016,Resistance Bands,Sports,3,16.99,50.97,Pune
+ORD0153,2024-07-04,CUST0056,USB-C Charger,Electronics,1,19.99,19.99,Jaipur
+ORD0154,2024-07-26,CUST0127,USB-C Charger,Electronics,2,19.99,39.98,Jaipur
+ORD0155,2024-07-30,CUST0031,Cotton T-Shirt,Clothing,1,18.50,18.50,Kolkata
+ORD0156,2024-07-13,CUST0107,Yoga Mat,Sports,3,29.99,89.97,Lucknow
+ORD0157,2024-07-23,CUST0049,Resistance Bands,Sports,1,16.99,16.99,Hyderabad
+ORD0158,2024-07-05,CUST0144,Running Shoes,Clothing,4,74.00,296.00,Mumbai
+ORD0159,2024-07-24,CUST0117,Resistance Bands,Sports,2,16.99,33.98,Delhi
+ORD0160,2024-07-03,CUST0026,USB-C Charger,Electronics,4,19.99,79.96,Delhi
+ORD0161,2024-07-31,CUST0027,Resistance Bands,Sports,2,16.99,33.98,Lucknow
+ORD0162,2024-07-10,CUST0053,Running Shoes,Clothing,1,74.00,74.00,Kolkata
+ORD0163,2024-07-13,CUST0137,Cotton T-Shirt,Clothing,2,18.50,37.00,Ahmedabad
+ORD0164,2024-07-28,CUST0084,Wireless Mouse,Electronics,1,24.99,24.99,Chennai
+ORD0165,2024-07-16,CUST0012,Denim Jeans,Clothing,2,49.50,99.00,Pune
+ORD0166,2024-07-06,CUST0006,Data Science Handbook,Books,3,45.00,135.00,Ahmedabad
+ORD0167,2024-07-29,CUST0144,Data Science Handbook,Books,2,45.00,90.00,Kolkata
+ORD0168,2024-07-13,CUST0049,Stainless Water Bottle,Home & Kitchen,2,25.00,50.00,Kolkata
+ORD0169,2024-07-14,CUST0138,Bluetooth Headphones,Electronics,1,69.99,69.99,Ahmedabad
+ORD0170,2024-07-03,CUST0039,Denim Jeans,Clothing,2,49.50,99.00,Delhi
+ORD0171,2024-07-16,CUST0013,Data Science Handbook,Books,1,45.00,45.00,Lucknow
+ORD0172,2024-07-15,CUST0130,Desk Lamp,Home & Kitchen,1,34.99,34.99,Lucknow
+ORD0173,2024-07-17,CUST0130,Denim Jeans,Clothing,3,49.50,148.50,Chennai
+ORD0174,2024-07-27,CUST0059,Desk Lamp,Home & Kitchen,4,34.99,139.96,Bengaluru
+ORD0175,2024-07-26,CUST0026,Wireless Mouse,Electronics,2,24.99,49.98,Ahmedabad
+ORD0176,2024-08-04,CUST0115,Smart Watch,Electronics,3,119.99,359.97,Bengaluru
+ORD0177,2024-08-23,CUST0024,Denim Jeans,Clothing,1,49.50,49.50,Pune
+ORD0178,2024-08-13,CUST0124,Laptop Stand,Electronics,1,39.99,39.99,Ahmedabad
+ORD0179,2024-08-26,CUST0026,Desk Lamp,Home & Kitchen,2,34.99,69.98,Hyderabad
+ORD0180,2024-08-06,CUST0050,Stainless Water Bottle,Home & Kitchen,1,25.00,25.00,Hyderabad
+ORD0181,2024-08-12,CUST0033,USB-C Charger,Electronics,1,19.99,19.99,Ahmedabad
+ORD0182,2024-08-20,CUST0147,Denim Jeans,Clothing,1,49.50,49.50,Kolkata
+ORD0183,2024-08-25,CUST0031,Cotton T-Shirt,Clothing,2,18.50,37.00,Mumbai
+ORD0184,2024-08-06,CUST0035,Stainless Water Bottle,Home & Kitchen,1,25.00,25.00,Jaipur
+ORD0185,2024-08-15,CUST0068,Resistance Bands,Sports,1,16.99,16.99,Hyderabad
+ORD0186,2024-08-18,CUST0085,Denim Jeans,Clothing,2,49.50,99.00,Ahmedabad
+ORD0187,2024-08-12,CUST0096,Running Shoes,Clothing,1,74.00,74.00,Jaipur
+ORD0188,2024-08-30,CUST0073,Cotton T-Shirt,Clothing,2,18.50,37.00,Ahmedabad
+ORD0189,2024-08-13,CUST0081,Resistance Bands,Sports,2,16.99,33.98,Chennai
+ORD0190,2024-08-08,CUST0027,Wireless Mouse,Electronics,3,24.99,74.97,Bengaluru
+ORD0191,2024-08-09,CUST0085,USB-C Charger,Electronics,1,19.99,19.99,Bengaluru
+ORD0192,2024-08-03,CUST0123,Wireless Mouse,Electronics,1,24.99,24.99,Ahmedabad
+ORD0193,2024-08-09,CUST0005,Denim Jeans,Clothing,3,49.50,148.50,Ahmedabad
+ORD0194,2024-08-07,CUST0106,Resistance Bands,Sports,1,16.99,16.99,Ahmedabad
+ORD0195,2024-08-31,CUST0061,Wireless Mouse,Electronics,2,24.99,49.98,Bengaluru
+ORD0196,2024-08-01,CUST0088,Smart Watch,Electronics,1,119.99,119.99,Delhi
+ORD0197,2024-08-25,CUST0063,Resistance Bands,Sports,1,16.99,16.99,Mumbai
+ORD0198,2024-08-06,CUST0030,Stainless Water Bottle,Home & Kitchen,2,25.00,50.00,Lucknow
+ORD0199,2024-08-20,CUST0103,Cotton T-Shirt,Clothing,1,18.50,18.50,Kolkata
+ORD0200,2024-08-04,CUST0098,Resistance Bands,Sports,4,16.99,67.96,Mumbai
+ORD0201,2024-09-21,CUST0136,Python Programming Guide,Books,1,32.00,32.00,Jaipur
+ORD0202,2024-09-26,CUST0069,Cotton T-Shirt,Clothing,2,18.50,37.00,Ahmedabad
+ORD0203,2024-09-27,CUST0140,Running Shoes,Clothing,2,74.00,148.00,Pune
+ORD0204,2024-09-29,CUST0065,Cotton T-Shirt,Clothing,1,18.50,18.50,Kolkata
+ORD0205,2024-09-12,CUST0142,Desk Lamp,Home & Kitchen,1,34.99,34.99,Delhi
+ORD0206,2024-09-20,CUST0104,Python Programming Guide,Books,1,32.00,32.00,Lucknow
+ORD0207,2024-09-18,CUST0078,Laptop Stand,Electronics,2,39.99,79.98,Pune
+ORD0208,2024-09-22,CUST0102,Denim Jeans,Clothing,1,49.50,49.50,Delhi
+ORD0209,2024-09-23,CUST0020,Wireless Mouse,Electronics,2,24.99,49.98,Pune
+ORD0210,2024-09-16,CUST0081,Running Shoes,Clothing,2,74.00,148.00,Delhi
+ORD0211,2024-09-05,CUST0054,Smart Watch,Electronics,1,119.99,119.99,Bengaluru
+ORD0212,2024-09-18,CUST0036,Yoga Mat,Sports,1,29.99,29.99,Bengaluru
+ORD0213,2024-09-13,CUST0139,Data Science Handbook,Books,3,45.00,135.00,Lucknow
+ORD0214,2024-09-27,CUST0067,Desk Lamp,Home & Kitchen,2,34.99,69.98,Delhi
+ORD0215,2024-09-01,CUST0079,Bluetooth Headphones,Electronics,3,69.99,209.97,Delhi
+ORD0216,2024-09-08,CUST0089,Bluetooth Headphones,Electronics,3,69.99,209.97,Chennai
+ORD0217,2024-09-11,CUST0012,Desk Lamp,Home & Kitchen,4,34.99,139.96,Chennai
+ORD0218,2024-09-13,CUST0122,Stainless Water Bottle,Home & Kitchen,1,25.00,25.00,Chennai
+ORD0219,2024-09-16,CUST0108,Desk Lamp,Home & Kitchen,1,34.99,34.99,Hyderabad
+ORD0220,2024-09-22,CUST0045,Yoga Mat,Sports,1,29.99,29.99,Mumbai
+ORD0221,2024-09-18,CUST0056,Data Science Handbook,Books,3,45.00,135.00,Mumbai
+ORD0222,2024-09-10,CUST0036,Smart Watch,Electronics,1,119.99,119.99,Mumbai
+ORD0223,2024-09-02,CUST0004,Bluetooth Headphones,Electronics,2,69.99,139.98,Pune
+ORD0224,2024-09-27,CUST0138,Desk Lamp,Home & Kitchen,1,34.99,34.99,Ahmedabad
+ORD0225,2024-09-03,CUST0135,Laptop Stand,Electronics,1,39.99,39.99,Mumbai
+ORD0226,2024-10-31,CUST0130,Data Science Handbook,Books,4,45.00,180.00,Jaipur
+ORD0227,2024-10-21,CUST0049,Bluetooth Headphones,Electronics,2,69.99,139.98,Jaipur
+ORD0228,2024-10-01,CUST0005,Running Shoes,Clothing,2,74.00,148.00,Ahmedabad
+ORD0229,2024-10-17,CUST0014,Yoga Mat,Sports,3,29.99,89.97,Hyderabad
+ORD0230,2024-10-05,CUST0046,Wireless Mouse,Electronics,3,24.99,74.97,Lucknow
+ORD0231,2024-10-11,CUST0052,Bluetooth Headphones,Electronics,1,69.99,69.99,Bengaluru
+ORD0232,2024-10-08,CUST0106,Wireless Mouse,Electronics,3,24.99,74.97,Hyderabad
+ORD0233,2024-10-13,CUST0134,Stainless Water Bottle,Home & Kitchen,3,25.00,75.00,Delhi
+ORD0234,2024-10-19,CUST0095,Bluetooth Headphones,Electronics,2,69.99,139.98,Kolkata
+ORD0235,2024-10-03,CUST0004,Denim Jeans,Clothing,1,49.50,49.50,Chennai
+ORD0236,2024-10-29,CUST0108,Ceramic Mug Set,Home & Kitchen,2,22.00,44.00,Lucknow
+ORD0237,2024-10-20,CUST0092,Running Shoes,Clothing,3,74.00,222.00,Delhi
+ORD0238,2024-10-31,CUST0147,Desk Lamp,Home & Kitchen,4,34.99,139.96,Chennai
+ORD0239,2024-10-23,CUST0110,Stainless Water Bottle,Home & Kitchen,2,25.00,50.00,Delhi
+ORD0240,2024-10-04,CUST0025,Running Shoes,Clothing,1,74.00,74.00,Ahmedabad
+ORD0241,2024-10-07,CUST0002,Python Programming Guide,Books,1,32.00,32.00,Jaipur
+ORD0242,2024-10-19,CUST0066,Yoga Mat,Sports,2,29.99,59.98,Hyderabad
+ORD0243,2024-10-16,CUST0134,Desk Lamp,Home & Kitchen,3,34.99,104.97,Pune
+ORD0244,2024-10-02,CUST0063,Ceramic Mug Set,Home & Kitchen,3,22.00,66.00,Ahmedabad
+ORD0245,2024-10-15,CUST0094,Data Science Handbook,Books,2,45.00,90.00,Delhi
+ORD0246,2024-10-06,CUST0047,Laptop Stand,Electronics,3,39.99,119.97,Hyderabad
+ORD0247,2024-10-05,CUST0050,Smart Watch,Electronics,3,119.99,359.97,Ahmedabad
+ORD0248,2024-10-26,CUST0051,Data Science Handbook,Books,2,45.00,90.00,Kolkata
+ORD0249,2024-10-24,CUST0018,Data Science Handbook,Books,2,45.00,90.00,Chennai
+ORD0250,2024-10-10,CUST0119,USB-C Charger,Electronics,2,19.99,39.98,Mumbai
+ORD0251,2024-11-18,CUST0149,Data Science Handbook,Books,3,45.00,135.00,Chennai
+ORD0252,2024-11-05,CUST0050,Cotton T-Shirt,Clothing,2,18.50,37.00,Hyderabad
+ORD0253,2024-11-09,CUST0058,USB-C Charger,Electronics,2,19.99,39.98,Kolkata
+ORD0254,2024-11-10,CUST0085,Data Science Handbook,Books,3,45.00,135.00,Pune
+ORD0255,2024-11-27,CUST0139,USB-C Charger,Electronics,1,19.99,19.99,Bengaluru
+ORD0256,2024-11-09,CUST0047,Wireless Mouse,Electronics,3,24.99,74.97,Chennai
+ORD0257,2024-11-14,CUST0052,Python Programming Guide,Books,1,32.00,32.00,Delhi
+ORD0258,2024-11-17,CUST0101,Wireless Mouse,Electronics,1,24.99,24.99,Chennai
+ORD0259,2024-11-20,CUST0078,Denim Jeans,Clothing,4,49.50,198.00,Hyderabad
+ORD0260,2024-11-22,CUST0055,Yoga Mat,Sports,1,29.99,29.99,Kolkata
+ORD0261,2024-11-12,CUST0046,Yoga Mat,Sports,1,29.99,29.99,Hyderabad
+ORD0262,2024-11-01,CUST0067,Denim Jeans,Clothing,3,49.50,148.50,Delhi
+ORD0263,2024-11-09,CUST0117,Ceramic Mug Set,Home & Kitchen,1,22.00,22.00,Lucknow
+ORD0264,2024-11-10,CUST0139,Running Shoes,Clothing,2,74.00,148.00,Ahmedabad
+ORD0265,2024-11-23,CUST0048,USB-C Charger,Electronics,2,19.99,39.98,Bengaluru
+ORD0266,2024-11-15,CUST0022,Denim Jeans,Clothing,3,49.50,148.50,Hyderabad
+ORD0267,2024-11-10,CUST0146,Data Science Handbook,Books,1,45.00,45.00,Pune
+ORD0268,2024-11-01,CUST0079,Denim Jeans,Clothing,3,49.50,148.50,Mumbai
+ORD0269,2024-11-27,CUST0058,Laptop Stand,Electronics,3,39.99,119.97,Ahmedabad
+ORD0270,2024-11-15,CUST0108,Ceramic Mug Set,Home & Kitchen,2,22.00,44.00,Mumbai
+ORD0271,2024-11-03,CUST0115,Laptop Stand,Electronics,2,39.99,79.98,Lucknow
+ORD0272,2024-11-11,CUST0087,Cotton T-Shirt,Clothing,4,18.50,74.00,Pune
+ORD0273,2024-11-16,CUST0136,Yoga Mat,Sports,2,29.99,59.98,Lucknow
+ORD0274,2024-11-13,CUST0148,Bluetooth Headphones,Electronics,2,69.99,139.98,Delhi
+ORD0275,2024-11-03,CUST0092,Stainless Water Bottle,Home & Kitchen,3,25.00,75.00,Lucknow
+ORD0276,2024-12-16,CUST0090,Resistance Bands,Sports,2,16.99,33.98,Pune
+ORD0277,2024-12-18,CUST0021,Resistance Bands,Sports,1,16.99,16.99,Kolkata
+ORD0278,2024-12-24,CUST0015,USB-C Charger,Electronics,2,19.99,39.98,Bengaluru
+ORD0279,2024-12-10,CUST0123,Desk Lamp,Home & Kitchen,1,34.99,34.99,Pune
+ORD0280,2024-12-20,CUST0059,Running Shoes,Clothing,2,74.00,148.00,Jaipur
+ORD0281,2024-12-14,CUST0131,Resistance Bands,Sports,2,16.99,33.98,Hyderabad
+ORD0282,2024-12-29,CUST0124,Bluetooth Headphones,Electronics,3,69.99,209.97,Mumbai
+ORD0283,2024-12-05,CUST0007,Stainless Water Bottle,Home & Kitchen,4,25.00,100.00,Hyderabad
+ORD0284,2024-12-09,CUST0092,Stainless Water Bottle,Home & Kitchen,3,25.00,75.00,Hyderabad
+ORD0285,2024-12-23,CUST0027,Yoga Mat,Sports,1,29.99,29.99,Lucknow
+ORD0286,2024-12-04,CUST0094,Laptop Stand,Electronics,2,39.99,79.98,Pune
+ORD0287,2024-12-08,CUST0018,Running Shoes,Clothing,2,74.00,148.00,Chennai
+ORD0288,2024-12-13,CUST0021,Cotton T-Shirt,Clothing,2,18.50,37.00,Ahmedabad
+ORD0289,2024-12-11,CUST0076,Data Science Handbook,Books,1,45.00,45.00,Chennai
+ORD0290,2024-12-06,CUST0146,USB-C Charger,Electronics,3,19.99,59.97,Jaipur
+ORD0291,2024-12-31,CUST0101,USB-C Charger,Electronics,1,19.99,19.99,Kolkata
+ORD0292,2024-12-09,CUST0121,Wireless Mouse,Electronics,1,24.99,24.99,Kolkata
+ORD0293,2024-12-16,CUST0013,Python Programming Guide,Books,1,32.00,32.00,Kolkata
+ORD0294,2024-12-06,CUST0024,Python Programming Guide,Books,3,32.00,96.00,Chennai
+ORD0295,2024-12-04,CUST0120,Smart Watch,Electronics,3,119.99,359.97,Ahmedabad
+ORD0296,2024-12-23,CUST0090,Running Shoes,Clothing,3,74.00,222.00,Kolkata
+ORD0297,2024-12-06,CUST0139,Stainless Water Bottle,Home & Kitchen,2,25.00,50.00,Ahmedabad
+ORD0298,2024-12-14,CUST0042,Python Programming Guide,Books,3,32.00,96.00,Pune
+ORD0299,2024-12-26,CUST0033,Running Shoes,Clothing,2,74.00,148.00,Delhi
+ORD0300,2024-12-17,CUST0101,Running Shoes,Clothing,3,74.00,222.00,Ahmedabad
