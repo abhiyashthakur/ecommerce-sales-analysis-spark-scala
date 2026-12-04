@@ -180,8 +180,8 @@ def build_deck():
     add_box(slide, 0.85, 5.55, 3.6, 0.48, PALE_ORANGE, radius=True)
     add_text(slide, "BCA DATA SCIENCE  ·  CA-3", 1.02, 5.64, 3.25, 0.23,
              size=10, color=GREEN, bold=True)
-    add_text(slide, "Presented by: [Your Name]  ·  [Roll Number]",
-             0.85, 6.40, 6.9, 0.30, size=11, color=MUTED)
+    add_text(slide, "Group members: Abhiyash Thakur (Roll No. 38) · Aryan (Roll No. 23)",
+             0.85, 6.32, 7.25, 0.42, size=10, color=MUTED)
     add_notes(slide, "Opening: Introduce the project as a classroom demonstration of using Scala and Apache Spark to analyze a small e-commerce sales dataset. Explain that the presentation includes a separate storefront and a Spark batch analysis.")
 
     # 2. System architecture
