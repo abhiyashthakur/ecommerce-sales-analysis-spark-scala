@@ -1,4 +1,4 @@
-# Viva Preparation: 25 Questions and Answers
+# Viva Preparation: 33 Questions and Answers
 
 ### 1. What is Scala?
 Scala is a statically typed programming language that runs on the Java Virtual
@@ -104,6 +104,50 @@ is the top category by revenue, Running Shoes is the top product by revenue,
 and Wireless Mouse leads by units sold.
 
 ### 25. What are the main limitations and next steps?
-The data is synthetic, small, and has one line per order. A realistic next
+The data is synthetic, small, and has one line per order. The streaming,
+MLlib, and GraphX examples are also deliberately small. A realistic next
 version could add multiple order lines, discounts, returns, decimal currency
-types, visualizations, and larger-scale deployment.
+types, production streaming sources, visualizations, and tested cluster
+deployment.
+
+### 26. What is the RDD word-count example demonstrating?
+It parallelizes a small text sample, splits lines into words with `flatMap`,
+filters empty tokens, maps each word to a count, combines counts with
+`reduceByKey`, and demonstrates the `count`, `saveAsTextFile`, and `collect`
+actions. The output is stored under the ignored `target/` directory.
+
+### 27. What is the purpose of the DataFrame and SQL joins?
+They join order-level records to aggregated product metrics using
+`ProductName`. This demonstrates combining differently-grained tables; it
+does not join the storefront cart to the analysis.
+
+### 28. How does the Structured Streaming practical use checkpointing?
+It reads Spark's synthetic `rate` source, counts events in five-second
+event-time windows, and writes streaming progress/state to a checkpoint
+directory. The example is bounded and stops after five seconds; it does not
+demonstrate a continuously running production service.
+
+### 29. What does the MLlib K-means example tell us?
+It groups products based on standardized units-sold and revenue features.
+Cluster IDs are arbitrary labels, so they should not be interpreted as
+business-defined categories or a predictive result.
+
+### 30. What does the GraphX example calculate?
+It runs PageRank on a small directed graph containing a fictional shop,
+categories, and products. It demonstrates graph processing APIs only; it is
+not a recommendation engine.
+
+### 31. Is the application deployed on a Spark cluster?
+No. The runnable project defaults to local Spark mode. The report includes a
+generic `spark-submit` outline for a separately configured cluster, but the
+project has not been tested on YARN or another cluster manager.
+
+### 32. Is the website connected to the Spark analysis?
+No. The website is a static fictional storefront, and its sample products and
+browser-local demo bag are separate from `data/sales_data.csv`. The checkout
+does not accept payment or send cart data to Spark.
+
+### 33. Why aren't SparkR and Airflow part of the Scala build?
+SparkR is a separate API for R, while this application is written in Scala.
+Airflow is a separate workflow scheduler; it is discussed as an orchestration
+option but is not installed or configured in this repository.

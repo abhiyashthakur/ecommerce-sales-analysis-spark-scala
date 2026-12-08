@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sample MongoDB e-commerce sales dashboard report for CAB303 coursework.">
+    <title>MongoDB Sales Report — Market Day</title>
+    <script src="mongodb-dashboard.js" defer></script>
+    <style>
+      :root { color-scheme: light; --ink: #232d25; --muted: #73796e; --cream: #f7f6f2; --paper: #fffefa; --green: #314b3b; --orange: #e68a5d; --line: #e8e7df; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--cream); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+      main { width: min(1050px, calc(100% - 36px)); margin: 0 auto; padding: 34px 0 64px; }
+      a { color: var(--green); }
+      .back { font-size: 13px; text-decoration: none; }
+      header { padding: 54px 0 28px; }
+      .eyebrow { color: #8c765e; font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+      h1 { margin: 12px 0; font: 500 clamp(38px, 6vw, 62px)/1.02 Georgia, 'Times New Roman', serif; letter-spacing: -.04em; }
+      h1 em { color: var(--green); }
+      header p, .note { max-width: 670px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+      .snapshot { margin: 12px 0 26px; padding: 12px 15px; border-left: 3px solid var(--orange); background: #fff9ee; color: #655b4c; font-size: 12px; line-height: 1.6; }
+      .metrics { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+      .metric, section { border: 1px solid var(--line); background: var(--paper); }
+      .metric { min-height: 125px; display: flex; flex-direction: column; justify-content: center; gap: 9px; padding: 18px; }
+      .metric strong { color: var(--green); font: 500 clamp(22px, 3vw, 30px) Georgia, 'Times New Roman', serif; }
+      .metric span { color: var(--muted); font-size: 11px; }
+      .reports { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px; }
+      section { padding: 22px; }
+      h2 { margin: 0 0 15px; font: 500 24px Georgia, 'Times New Roman', serif; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { padding: 11px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+      th:last-child, td:last-child { text-align: right; }
+      th { color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+      .product { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+      .product:last-child { border: 0; }
+      .product strong { display: block; font-size: 13px; }
+      .product span { color: var(--muted); font-size: 11px; }
+      .product b { color: var(--green); font: 500 20px Georgia, 'Times New Roman', serif; }
+      .note { margin-top: 22px; font-size: 12px; }
+      @media (max-width: 760px) { .metrics { grid-template-columns: repeat(2, 1fr); } .metric:last-child { grid-column: span 2; } .reports { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <a class="back" href="index.html">← Market Day project</a>
+      <header>
+        <div class="eyebrow">CAB303 · MongoDB aggregation report</div>
+        <h1>Small shop.<br><em>Clear numbers.</em></h1>
+        <p>A concise e-commerce report built around MongoDB document modeling, indexed queries and aggregation pipelines.</p>
+      </header>
+      <div class="snapshot" id="dashboard-status" role="status" aria-live="polite"><strong>Loading live Atlas data…</strong> If the API is unavailable, the sample snapshot remains visible.</div>
+      <div class="metrics" aria-label="Live MongoDB dashboard metrics">
+        <div class="metric"><strong id="metric-products">4</strong><span>Total products</span></div>
+        <div class="metric"><strong id="metric-customers">3</strong><span>Total customers</span></div>
+        <div class="metric"><strong id="metric-orders">8</strong><span>Total orders</span></div>
+        <div class="metric"><strong id="metric-revenue">$400.00</strong><span>Total revenue</span></div>
+        <div class="metric"><strong id="metric-top-product">6 units</strong><span id="metric-top-product-label">Top-selling product · A Fresh Start Notebook</span></div>
+      </div>
+      <div class="reports">
+        <section>
+          <h2>Revenue by category</h2>
+          <table>
+            <thead><tr><th>Category</th><th>Revenue</th></tr></thead>
+            <tbody id="category-rows">
+              <tr><td>Home</td><td>$180.00</td></tr>
+              <tr><td>Accessories</td><td>$112.00</td></tr>
+              <tr><td>Stationery</td><td>$108.00</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h2>Monthly sales</h2>
+          <table>
+            <thead><tr><th>Month</th><th>Orders</th><th>Revenue</th></tr></thead>
+            <tbody id="monthly-rows">
+              <tr><td>2025-01</td><td>2</td><td>$100.00</td></tr>
+              <tr><td>2025-02</td><td>2</td><td>$128.00</td></tr>
+              <tr><td>2025-03</td><td>4</td><td>$172.00</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section>
+          <h2>Top-selling products</h2>
+          <div id="top-product-rows">
+            <div class="product"><div><strong>A Fresh Start Notebook</strong><span>Stationery</span></div><b>6 units</b></div>
+            <div class="product"><div><strong>Market Day Canvas Tote</strong><span>Accessories</span></div><b>4 units</b></div>
+            <div class="product"><div><strong>Sunday Ceramic Mug</strong><span>Home</span></div><b>3 units</b></div>
+            <div class="product"><div><strong>Little Sunshine Vase</strong><span>Home</span></div><b>3 units</b></div>
+          </div>
+        </section>
+        <section>
+          <h2>Customer activity</h2>
+          <table>
+            <thead><tr><th>Metric</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>Repeat customers</td><td id="repeat-customer-count">3</td></tr>
+              <tr><td>Average orders per active customer</td><td id="average-customer-orders">2.67</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+      <p class="note">Manage products, customers, and orders in the <a href="/panel/mongodb/">private admin panel</a>. For the data model, Atlas setup, CRUD commands, index definitions and aggregation pipeline map, see the <a href="/cab303-mongodb-project.md">CAB303 MongoDB project guide</a>.</p>
+    </main>
+  </body>
+</html>

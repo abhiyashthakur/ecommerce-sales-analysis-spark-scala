@@ -4,14 +4,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f7f6f2">
-    <meta name="description" content="Shop thoughtfully chosen everyday essentials at Market Day.">
-    <title>Market Day — Good things, every day</title>
+    <meta name="description" content="Explore a fictional storefront and the MongoDB Atlas and Scala CAB303 coursework project behind it.">
+    <title>Market Day — MongoDB + Scala project demo</title>
     <link rel="icon" type="image/svg+xml" href="market-day-logo.svg">
     <link rel="stylesheet" href="styles.css">
     <script src="app.js" defer></script>
   </head>
   <body>
-    <div class="announcement">A little something extra: free delivery on orders over $75</div>
+    <div class="announcement">Coursework demo · fictional products and sales data · no real purchases</div>
     <header class="site-header">
       <a class="wordmark" href="#" aria-label="Market Day home">
         <img class="brand-icon" src="market-day-logo.svg" alt="" aria-hidden="true">
@@ -21,7 +21,10 @@
         <a href="#shop">Shop all</a>
         <a href="#shop" data-nav-category="Home">Home</a>
         <a href="#shop" data-nav-category="Accessories">Accessories</a>
-        <a href="#about">Our story</a>
+        <a href="#project">The project</a>
+        <a href="mongodb-dashboard.html">Sales report</a>
+        <a href="/panel/mongodb/">Admin</a>
+        <a href="#about">About</a>
       </nav>
       <button class="cart-button" id="open-cart" type="button" aria-label="Open shopping bag">
         Bag <span class="cart-count" id="cart-count">0</span>
@@ -31,11 +34,11 @@
     <main>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">A brighter kind of everyday</p>
-          <h1 id="hero-title">Good things.<br><span>Better days.</span></h1>
-          <p class="hero-description">Thoughtful little finds for the spaces you live in and the life you love.</p>
-          <a class="button button-dark" href="#shop">Find your new favorite <span aria-hidden="true">↗</span></a>
-          <div class="hero-note"><span class="note-stars" aria-hidden="true">★★★★★</span> Loved by 2,400+ happy homes</div>
+          <p class="eyebrow">A MongoDB + Scala project</p>
+          <h1 id="hero-title">A friendly shop.<br><span>A data project.</span></h1>
+          <p class="hero-description">Browse a fictional storefront, then explore the separate MongoDB Atlas database project built for CAB303 coursework.</p>
+          <a class="button button-dark" href="#project">Explore the project <span aria-hidden="true">↗</span></a>
+          <div class="hero-note">Static shop demo · no stock, shipping, or real checkout</div>
         </div>
         <div class="hero-art" role="img" aria-label="Illustration of a sunny home with plants and a comfortable chair">
           <div class="sun"></div>
@@ -50,7 +53,7 @@
       </section>
 
       <section class="trust-strip" aria-label="Our promises">
-        <span>✳ Carefully chosen</span><span>✳ Made for real life</span><span>✳ A little joy in every box</span>
+        <span>✳ Fictional demo products</span><span>✳ Browser-only sample bag</span><span>✳ No real orders or payments</span>
       </section>
 
       <section class="shop-section" id="shop">
@@ -76,6 +79,7 @@
             </select>
           </label>
         </div>
+        <p class="result-count" id="catalog-status" aria-live="polite">Loading MongoDB catalogue…</p>
         <p class="result-count" id="result-count" aria-live="polite"></p>
         <div class="product-grid" id="product-grid"></div>
         <div class="empty-state" id="empty-state" hidden>
@@ -85,13 +89,63 @@
         </div>
       </section>
 
+      <section class="project-section" id="project" aria-labelledby="project-title">
+        <div class="project-heading">
+          <div>
+            <p class="eyebrow">Behind the storefront</p>
+            <h2 id="project-title">One class project.<br><em>Two separate demos.</em></h2>
+          </div>
+          <p>The shop is a static browser experience. The Scala application connects separately to MongoDB Atlas; this page's sample products, bag, and visitors are not sent to the database.</p>
+        </div>
+        <div class="project-metrics" aria-label="Sales analysis dataset summary">
+          <div><strong>3</strong><span>MongoDB collections</span></div>
+          <div><strong>8</strong><span>seeded sample orders</span></div>
+          <div><strong>$400.00</strong><span>sample total revenue</span></div>
+          <div><strong>Atlas + Scala</strong><span>CAB303 database project</span></div>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <span class="project-number">01</span>
+            <h3>Document modeling</h3>
+            <p>Products and customers have stable IDs; order items embed purchase-time snapshots and reference their related records.</p>
+            <span class="project-tag">Embedded · referenced</span>
+          </article>
+          <article class="project-card">
+            <span class="project-number">02</span>
+            <h3>CRUD operations</h3>
+            <p>Add, update, and delete products; add customers and orders; view records in all three collections.</p>
+            <span class="project-tag">Products · customers · orders</span>
+          </article>
+          <article class="project-card">
+            <span class="project-number">03</span>
+            <h3>Queries + indexes</h3>
+            <p>Search orders by amount or customer, filter products by category, find repeat customers, and index common lookups.</p>
+            <span class="project-tag">Find · index · query</span>
+          </article>
+          <article class="project-card">
+            <span class="project-number">04</span>
+            <h3>Aggregation report</h3>
+            <p>MongoDB pipelines calculate revenue, category sales, top-selling products, monthly totals, and customer statistics.</p>
+            <span class="project-tag">Aggregation framework</span>
+          </article>
+        </div>
+        <div class="project-try">
+          <div>
+            <p class="eyebrow">Run the practicals</p>
+            <h3>Try the live MongoDB demo</h3>
+            <p>The product grid and public report use live Atlas data. Product, customer, and order management is available in the private admin panel; checkout remains disabled.</p>
+          </div>
+          <a class="button button-dark" href="/panel/mongodb/">Open admin panel <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
       <section class="story-section" id="about">
-        <div class="story-stamp" aria-hidden="true">GOOD<br>THINGS<br>LIVE HERE</div>
+        <div class="story-stamp" aria-hidden="true">LEARN<br>BUILD<br>ANALYZE</div>
         <div>
-          <p class="eyebrow">A note from us</p>
-          <h2>More meaning.<br><em>Less mayhem.</em></h2>
-          <p>We believe the everyday deserves a little extra love. So we gather useful, joyful things that feel right at home — yours.</p>
-          <a class="text-link" href="#shop">A good place to start <span aria-hidden="true">→</span></a>
+          <p class="eyebrow">About this coursework</p>
+          <h2>Made to explore.<br><em>Clear about the data.</em></h2>
+          <p>Created collaboratively by Abhiyash Thakur and Aryan, 3rd-semester BCA (Data Science) students at Lovely Professional University (LPU); their BCA began in 2025. The CAB303 project uses MongoDB Atlas to model synthetic products, customers, and orders, with Scala for database operations and reports. The storefront and browser bag are independent demonstrations: no visitor or bag data is sent to MongoDB, and checkout is disabled.</p>
+          <a class="text-link" href="https://github.com/abhiyashthakur/ecommerce-sales-analysis-spark-scala" target="_blank" rel="noopener noreferrer">Read the source and report <span aria-hidden="true">→</span></a>
         </div>
         <div class="story-decoration" aria-hidden="true"><div class="story-vase"></div><div class="story-stem stem-a"></div><div class="story-stem stem-b"></div><div class="story-stem stem-c"></div><div class="story-leaf leaf-a"></div><div class="story-leaf leaf-b"></div><div class="story-leaf leaf-c"></div><div class="story-leaf leaf-d"></div></div>
       </section>
@@ -113,7 +167,7 @@
       <div class="cart-empty" id="cart-empty"><span aria-hidden="true">✳</span><p>Your bag is taking a little breather.</p><button class="text-link" id="keep-shopping" type="button">Keep browsing →</button></div>
       <div class="drawer-footer" id="drawer-footer" hidden>
         <div class="subtotal-row"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
-        <p class="shipping-note">Shipping and taxes calculated at checkout.</p>
+        <p class="shipping-note">Shipping and taxes are not calculated in this demo.</p>
         <button class="button button-dark checkout-button" id="checkout-button" type="button">Continue to checkout <span aria-hidden="true">→</span></button>
         <p class="demo-note">Demo checkout — no payment will be collected.</p>
       </div>

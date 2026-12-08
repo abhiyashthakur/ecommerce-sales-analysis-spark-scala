@@ -5,20 +5,20 @@
 **Project title:** E-Commerce Sales Analysis using Apache Spark and Scala<br>
 **Course:** BCA (Data Science)<br>
 **Assessment:** CA-3 Project<br>
-**Submitted by:** [Student name]<br>
-**Roll number:** [Roll number]<br>
-**Semester / division:** [Semester and division]<br>
-**Submitted to:** [Faculty name]<br>
-**Institution:** [College / university name]<br>
-**Academic year:** [Academic year]
+**Submitted by:** Abhiyash Thakur and Aryan<br>
+**Roll numbers:** 38 and 23<br>
+**Semester:** 3rd Semester<br>
+**Submitted to:** Shakshi Garg<br>
+**Institution:** Lovely Professional University (LPU)<br>
+**Academic year:** 2025 (BCA commencement year)
 
 ## 2. Certificate
 
-This is to certify that **[Student name]**, roll number **[Roll number]**, has
-completed the project titled **“E-Commerce Sales Analysis using Apache Spark
-and Scala”** as part of the BCA (Data Science) CA-3 assessment for
-**[Academic year]**. The work is submitted for academic evaluation under my
-guidance.
+This is to certify that **Abhiyash Thakur**, roll number **38**, and **Aryan**,
+roll number **23**, have completed the project titled **“E-Commerce Sales
+Analysis using Apache Spark and Scala”** as part of the BCA (Data Science)
+CA-3 assessment for the academic year beginning in **2025**. The work is
+submitted for academic evaluation under my guidance.
 
 **Project guide:** ____________________<br>
 **Head of department:** ____________________<br>
@@ -30,11 +30,12 @@ This template is not an issued institutional certificate.*
 
 ## 3. Acknowledgement
 
-I would like to thank **[faculty/guide name]** for guidance and feedback during
-this project. I also acknowledge the Apache Spark and Scala documentation and
-the authors of the referenced learning materials, which helped me understand
-distributed data processing and functional programming. The dataset used here
-is synthetic and was created for this educational demonstration.
+We would like to thank **Shakshi Garg**, to whom this project is submitted,
+and Lovely Professional University. We also acknowledge the Apache Spark and
+Scala documentation and the authors of the referenced learning materials,
+which helped us understand distributed data processing and functional
+programming. The dataset used here is synthetic and was created for this
+educational demonstration.
 
 ## 4. Abstract
 
@@ -44,12 +45,15 @@ into a Spark DataFrame using an explicit schema. The application inspects the
 data, validates and parses dates, and uses DataFrame transformations and Spark
 SQL aggregations to calculate revenue, order counts, product rankings,
 category and city performance, average revenue per order, and monthly trends.
+Separate practical commands demonstrate Scala fundamentals, RDD word count,
+DataFrame and SQL joins, a bounded Structured Streaming query, MLlib K-means,
+and GraphX PageRank.
 The checked-in example data produces total revenue of **$23,632.50** across
 **300 orders**, with **Running Shoes** as the highest-revenue product and
 **Electronics** as the top-revenue category. The project is designed to be
-small enough to explain in a 5–7 minute presentation while illustrating core
-Spark concepts such as SparkSession, DataFrames, transformations, actions,
-grouping, aggregation, sorting, filtering, and lazy evaluation.
+small enough to explain in a classroom presentation while illustrating Spark
+concepts from low-level RDD operations through structured and graph processing.
+All examples are local, synthetic, and educational rather than production claims.
 
 ## 5. Introduction
 
@@ -62,8 +66,9 @@ results as tables and findings.
 Apache Spark is a distributed data-processing engine. Spark SQL provides
 relational operations, and its DataFrame API allows an analyst to express
 transformations as a query plan. Scala is a statically typed language that runs
-on the Java Virtual Machine and is commonly used with Spark. This project runs
-locally for teaching purposes; it does not require a cluster.
+on the Java Virtual Machine and is commonly used with Spark. The checked-in
+examples run locally for teaching purposes; cluster submission is documented
+separately and has not been tested against a live cluster.
 
 ## 6. Problem Statement
 
@@ -81,16 +86,21 @@ contribute most to revenue or units sold.
 4. Rank products by units sold and by revenue.
 5. Summarize revenue by category and city.
 6. Use Spark SQL to calculate a chronological monthly sales trend.
-7. Provide reproducible code, data, documentation, and example tables.
+7. Demonstrate RDD transformations/actions, Scala fundamentals, and joins.
+8. Introduce Structured Streaming, checkpointing, MLlib clustering, and GraphX.
+9. Document optimization, cluster deployment, cloud-safety, and workflow options.
+10. Provide reproducible code, data, documentation, and example tables.
 
 ## 8. Scope
 
-The analysis covers 300 fictional order lines from January through December
-2024, 15 products, five categories, and ten Indian cities. Each row represents
-one product line and, in this teaching dataset, each order has exactly one
-line. The analysis is batch-oriented and runs in local Spark mode. It is not a
-production checkout, inventory, customer profiling, forecasting, or
-real-time analytics system.
+The core analysis covers 300 fictional order lines from January through
+December 2024, 15 products, five categories, and ten Indian cities. Each row
+represents one product line and each sample order has exactly one line. The
+sales analysis runs in local Spark mode. Additional isolated practicals use
+fixed text, an in-memory toy graph, product aggregates, and Spark's synthetic
+rate source; the streaming demonstration runs for five seconds and stops.
+Nothing in this project is a production checkout, inventory, customer
+profiling, financial forecast, or live streaming service.
 
 ## 9. Literature Review
 
@@ -113,7 +123,7 @@ listed in Section 20.
 
 ## 10. System Architecture
 
-The data path is:
+The main batch data path is:
 
 **CSV Dataset → Spark Session → DataFrame Processing → Aggregation & Analysis
 → Reports and Insights**
@@ -122,7 +132,10 @@ The driver creates a SparkSession and reads the CSV with a declared schema.
 Spark builds query plans for transformations such as date parsing, filtering,
 grouping, aggregation, and sorting. Actions such as `count`, `show`, and
 `first` execute those plans. The results are displayed as console tables and
-documented in the included report and presentation material.
+documented in the included report and presentation material. Independent
+practicals reuse the same SparkSession to demonstrate RDDs, MLlib, GraphX, and
+Structured Streaming. The website is a separate static storefront; its sample
+products and browser-local cart do not flow into Spark.
 
 An editable Mermaid source and a standalone SVG diagram are in `docs/`.
 
@@ -138,9 +151,15 @@ An editable Mermaid source and a standalone SVG diagram are in `docs/`.
    prepared DataFrame for repeated analyses.
 4. **Inspect:** Print the schema and ten sample rows.
 5. **Analyze:** Apply DataFrame `groupBy`, `agg`, `sum`, `avg`, `countDistinct`,
-   `orderBy`, and `limit`; register a temporary view and issue SQL for the
-   monthly trend.
-6. **Present:** Show the analysis tables and use the checked-in result exports
+   `orderBy`, `limit`, and joins; register temporary views and issue SQL for
+   joined product metrics and the monthly trend.
+6. **Practice RDD operations:** Count words in a fixed text sample using
+   `flatMap`, `filter`, `map`, `reduceByKey`, `count`, `saveAsTextFile`, and
+   `collect`.
+7. **Explore other Spark modules:** Run a bounded event-time stream with a
+   checkpoint, cluster product metrics with MLlib K-means, and rank a toy
+   directed graph with GraphX.
+8. **Present:** Show the analysis tables and use the checked-in result exports
    as screenshot-friendly tables in the report or slides.
 
 `groupBy`, `agg`, filtering, sorting, and column expressions are
@@ -173,8 +192,9 @@ with explicit precision and rounding rules.
 
 ## 13. Implementation
 
-The implementation is in
-`src/main/scala/com/example/sales/Main.scala`. Its main stages are:
+The batch implementation is in
+`src/main/scala/com/example/sales/Main.scala`; the practical examples are in
+`src/main/scala/com/example/sales/PracticalDemos.scala`. Their main stages are:
 
 - **Session and schema:** A SparkSession is created with local execution as the
   default. A `StructType` declares the CSV fields.
@@ -184,22 +204,35 @@ The implementation is in
   count, and average revenue per row/order.
 - **Product measures:** Grouping by product calculates units sold, revenue,
   and distinct orders, supporting rankings by both quantity and revenue.
+- **Join examples:** Join order rows to the grouped product metrics through the
+  DataFrame API and through a Spark SQL query.
 - **Category and city measures:** Grouped summaries are ordered from highest
   to lowest revenue.
 - **Monthly measure:** A temporary view named `sales` is queried with Spark
   SQL to group revenue by `yyyy-MM`.
-- **Cleanup and errors:** Non-fatal failures are reported with the input path
-  and propagated; `spark.stop()` executes in `finally`.
+- **RDD practical:** A fixed three-line sample demonstrates RDD
+  `flatMap`/`filter`/`map`/`reduceByKey` transformations and `count`,
+  `saveAsTextFile`, and `collect` actions. Output is written to a unique
+  ignored directory under `target/`.
+- **Structured Streaming:** Spark's `rate` source feeds five-second event-time
+  windows. The console sink uses a checkpoint under `target/` and the query is
+  stopped after five seconds so a class demonstration cannot run indefinitely.
+- **MLlib and GraphX:** K-means segments standardized product metrics; PageRank
+  runs on a small synthetic graph of a shop, categories, and products.
+- **Cleanup and errors:** Non-fatal failures are reported with the selected
+  demo command and propagated; `spark.stop()` executes in `finally`.
 
-Run the application with `sbt run`. The first run downloads dependencies.
-JDK 17 is recommended for the pinned Spark version.
+Run the batch analysis with `sbt run`, or use the commands in the README and
+`docs/course-alignment.md` for each practical. The first run downloads
+dependencies. JDK 17 is recommended for the pinned Spark version.
 
 ## 14. Source Code Explanation
 
-The application entry point is `Main.main`. It accepts an optional CSV path,
-otherwise using `data/sales_data.csv`. The SparkSession is the entry point for
-DataFrame and SQL functionality. The explicit `salesSchema` avoids relying on
-schema inference and documents the expected types.
+The application entry point is `Main.main`. With no arguments it analyzes
+`data/sales_data.csv`; a command argument selects an individual practical or
+`all-demos`. The SparkSession is the entry point for DataFrame and SQL
+functionality. The explicit `salesSchema` avoids relying on schema inference
+and documents the expected types.
 
 `rawSales.withColumn` creates a parsed date expression. The subsequent
 `filter` retains rows with usable identifiers and date, positive quantity,
@@ -207,10 +240,12 @@ and nonnegative price and revenue. `cache` is an optimization for the
 repeated actions in this small workflow, not a requirement for correctness.
 
 `groupBy(...).agg(...)` expresses the business summaries. `orderBy` and
-`limit` generate ranked subsets. `createOrReplaceTempView` exposes the same
-DataFrame to SQL, and the SQL query computes monthly totals and order counts.
-The code uses `show` to display tables and `first` to retrieve the single-row
-overall aggregation. Spark transformations describe work; actions execute it.
+`limit` generate ranked subsets. A join enriches each order with product-level
+metrics, and `createOrReplaceTempView` makes those frames available to SQL.
+The RDD practical uses transformations to build word counts and actions to
+count, save, and retrieve the small result. The streaming practical is an
+independent rate-source query. Spark transformations describe work; actions
+execute it.
 
 ## 15. Results and Outputs
 
@@ -228,14 +263,18 @@ The bundled CSV produces the following key values:
 means the greatest sum of `Revenue`; these rankings are not interchangeable.
 The product and city rankings, category totals, and complete monthly trend are
 in `results/analysis-results.md` and the adjacent CSV files. The app prints
-equivalent analysis tables when run.
+equivalent analysis tables when run. The separate MLlib, GraphX, and streaming
+examples are exploratory teaching outputs and are not included in the headline
+sales metrics.
 
 ## 16. Advantages
 
 - Uses a clear, repeatable pipeline rather than manual spreadsheet counting.
 - Demonstrates both DataFrame expressions and Spark SQL.
+- Compares RDD transformations/actions with higher-level DataFrame operations.
+- Provides bounded introductions to Structured Streaming, MLlib, and GraphX.
 - Uses explicit schema and input validation, making assumptions visible.
-- Can be moved to a Spark cluster with deployment/configuration changes.
+- Includes a documented, untested cluster-submission outline.
 - The deterministic data generator makes classroom demonstrations repeatable.
 - Ranking by units and revenue provides two distinct views of product success.
 
@@ -243,6 +282,11 @@ equivalent analysis tables when run.
 
 - The dataset is small and synthetic; local execution does not demonstrate
   cluster-scale performance.
+- The streaming source is Spark's generated rate source and runs only for a
+  short demonstration window; it does not prove message-broker integration,
+  late-event handling, or production recovery.
+- The K-means and PageRank practicals use small artificial inputs and make no
+  predictive or recommendation-quality claims.
 - Each order contains one product line, so order count equals row count and
   average row revenue equals average order revenue in this sample.
 - The data does not model returns, discounts, tax, shipping, currencies,
@@ -257,20 +301,23 @@ equivalent analysis tables when run.
 
 The project could be extended with multi-line orders, discount and return
 handling, decimal currency types, data-quality reports, Parquet output, charts,
-dashboard integration, partitioned date data, and execution on a managed
-Spark cluster. With suitable real data and governance, further work could
-include customer cohorts, product-level seasonality, and forecasting.
+dashboard integration, a real message broker, automated recovery tests,
+production Airflow scheduling, and execution on a managed Spark cluster. With
+suitable real data and governance, further work could include customer cohorts,
+product-level seasonality, and forecasting.
 
 ## 19. Conclusion
 
-The project demonstrates a complete introductory Spark SQL workflow in Scala:
-CSV ingestion, schema inspection, data preparation, grouped aggregations,
-sorting, and a SQL-based monthly trend. From the synthetic dataset it finds
-$23,632.50 in revenue across 300 orders, with Electronics leading category
-revenue and Running Shoes leading product revenue. The implementation and
-results are reproducible and intentionally scoped for a short undergraduate
-presentation. The figures are examples from generated data, not real business
-claims.
+Abhiyash Thakur and Aryan completed a reproducible coursework project that
+demonstrates Spark with Scala across schema-validated CSV ingestion,
+DataFrame/SQL joins, RDD word count, bounded Structured Streaming, MLlib
+clustering, and GraphX PageRank. The included synthetic dataset yields
+$23,632.50 in revenue across 300 orders; Electronics leads category revenue,
+Running Shoes leads product revenue, and Wireless Mouse leads units sold.
+The project meets its learning objectives with runnable local demonstrations
+and transparent documentation. Cluster deployment and production-grade
+streaming remain future work, not claimed results. All figures are generated
+examples and are not real business claims.
 
 ## 20. References
 
@@ -280,8 +327,16 @@ claims.
    https://spark.apache.org/docs/3.5.1/rdd-programming-guide.html
 3. Apache Spark, **Submitting Applications**,
    https://spark.apache.org/docs/3.5.1/submitting-applications.html
-4. Scala, **Scala 2 Documentation**, https://docs.scala-lang.org/
-5. Scala, **Scala 2.12 API**, https://www.scala-lang.org/api/2.12.18/
-6. sbt, **sbt Reference Manual**, https://www.scala-sbt.org/1.x/docs/
+4. Apache Spark, **Structured Streaming Programming Guide**,
+   https://spark.apache.org/docs/3.5.1/structured-streaming-programming-guide.html
+5. Apache Spark, **MLlib Guide**,
+   https://spark.apache.org/docs/3.5.1/ml-guide.html
+6. Apache Spark, **GraphX Programming Guide**,
+   https://spark.apache.org/docs/3.5.1/graphx-programming-guide.html
+7. Scala, **Scala 2 Documentation**, https://docs.scala-lang.org/
+8. Scala, **Scala 2.12 API**, https://www.scala-lang.org/api/2.12.18/
+9. sbt, **sbt Reference Manual**, https://www.scala-sbt.org/1.x/docs/
+10. Apache Airflow, **BashOperator**,
+    https://airflow.apache.org/docs/apache-airflow/stable/howto/operator/bash.html
 
 **Accessed:** [Add the date on which you consult these online references.]

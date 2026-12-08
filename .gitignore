@@ -9,3 +9,5 @@ derby.log
 /arya.pem
 __pycache__/
 *.py[cod]
+.env
+!.env.example

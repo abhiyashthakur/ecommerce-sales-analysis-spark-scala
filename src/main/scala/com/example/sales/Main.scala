@@ -8,6 +8,8 @@ import scala.util.control.NonFatal
 
 object Main {
   private val defaultDataPath = "data/sales_data.csv"
+  private val demoCommands =
+    Set("sales", "word-count", "scala-basics", "streaming-demo", "mllib-demo", "graphx-demo", "all-demos", "mongo", "mongo-server")
 
   // Declare the CSV schema explicitly so values are validated and typed at ingestion.
   private val salesSchema: StructType = StructType(Seq(
@@ -23,27 +25,80 @@ object Main {
   ))
 
   def main(args: Array[String]): Unit = {
-    val dataPath = args.headOption.getOrElse(defaultDataPath)
+    val command = args.headOption.filter(demoCommands.contains).getOrElse("sales")
+    val dataPath = args.drop(1).headOption.getOrElse(
+      args.headOption.filterNot(demoCommands.contains).getOrElse(defaultDataPath)
+    )
+    if (command == "mongo" || command == "mongo-server") {
+      val mongoArgs = if (command == "mongo-server") Array("server") else args.drop(1)
+      try MongoApp.run(mongoArgs)
+      catch {
+        case NonFatal(error) =>
+          System.err.println(s"MongoDB task '$command' failed: ${error.getMessage}")
+          throw error
+      }
+      return
+    }
+
     val spark = SparkSession.builder()
       .appName("E-Commerce Sales Analysis")
       .master(sys.props.getOrElse("spark.master", "local[*]"))
       .config("spark.ui.bindAddress", sys.props.getOrElse("spark.ui.bindAddress", "127.0.0.1"))
+      .config("spark.sql.shuffle.partitions", sys.props.getOrElse("spark.sql.shuffle.partitions", "4"))
       .getOrCreate()
 
     spark.sparkContext.setLogLevel("WARN")
 
     try {
-      runAnalysis(spark, dataPath)
+      command match {
+        case "scala-basics" => PracticalDemos.runScalaBasics()
+        case "word-count" => PracticalDemos.runWordCount(spark)
+        case "streaming-demo" => PracticalDemos.runStructuredStreaming(spark)
+        case "graphx-demo" => PracticalDemos.runGraphX(spark)
+        case "mllib-demo" => withSales(spark, dataPath) { (_, productSales) =>
+          PracticalDemos.runMllib(spark, productSales)
+        }
+        case "all-demos" => withSales(spark, dataPath) { (sales, productSales) =>
+          runAnalysis(spark, sales, productSales, dataPath)
+          PracticalDemos.runScalaBasics()
+          PracticalDemos.runWordCount(spark)
+          PracticalDemos.runMllib(spark, productSales)
+          PracticalDemos.runGraphX(spark)
+          PracticalDemos.runStructuredStreaming(spark)
+        }
+        case _ => withSales(spark, dataPath) { (sales, productSales) =>
+          runAnalysis(spark, sales, productSales, dataPath)
+        }
+      }
     } catch {
       case NonFatal(error) =>
-        System.err.println(s"Sales analysis failed for '$dataPath': ${error.getMessage}")
+        System.err.println(s"Spark demo '$command' failed: ${error.getMessage}")
         throw error
     } finally {
       spark.stop()
     }
   }
 
-  private def runAnalysis(spark: SparkSession, dataPath: String): Unit = {
+  private def withSales(spark: SparkSession, dataPath: String)(run: (DataFrame, DataFrame) => Unit): Unit = {
+    val sales = readSales(spark, dataPath).cache()
+    val rowCount = sales.count()
+    require(rowCount > 0, s"No valid sales rows were found in '$dataPath'.")
+    val productSales = sales.groupBy("ProductName")
+      .agg(
+        sum(col("Quantity")).as("UnitsSold"),
+        sum(col("Revenue")).as("ProductRevenue"),
+        countDistinct(col("OrderID")).as("OrderCount")
+      )
+      .cache()
+
+    try run(sales, productSales)
+    finally {
+      productSales.unpersist()
+      sales.unpersist()
+    }
+  }
+
+  private def readSales(spark: SparkSession, dataPath: String): DataFrame = {
     // Read the headered CSV and parse dates into Spark's DateType for time analysis.
     val rawSales = spark.read
       .schema(salesSchema)
@@ -60,10 +115,16 @@ object Main {
           col("UnitPrice") >= 0 &&
           col("Revenue") >= 0
       )
-      .cache()
+    sales
+  }
 
+  private def runAnalysis(
+    spark: SparkSession,
+    sales: DataFrame,
+    productSales: DataFrame,
+    dataPath: String
+  ): Unit = {
     val rowCount = sales.count()
-    require(rowCount > 0, s"No valid sales rows were found in '$dataPath'.")
     println(s"\nLoaded $rowCount valid order records from: $dataPath")
 
     // Basic inspection: schema and a small sample are useful first actions in Spark.
@@ -82,15 +143,6 @@ object Main {
     println(f"\nTotal revenue: $$${totals.getAs[Double]("TotalRevenue")}%.2f")
     println(s"Total orders: ${totals.getAs[Long]("TotalOrders")}")
     println(f"Average revenue per order: $$${totals.getAs[Double]("AverageRevenuePerOrder")}%.2f")
-
-    // Grouped product metrics support both unit-volume and revenue-based rankings.
-    val productSales = sales.groupBy("ProductName")
-      .agg(
-        sum(col("Quantity")).as("UnitsSold"),
-        sum(col("Revenue")).as("ProductRevenue"),
-        countDistinct(col("OrderID")).as("OrderCount")
-      )
-      .cache()
 
     println("\n=== Top 10 selling products (by units sold) ===")
     productSales.orderBy(desc("UnitsSold"), asc("ProductName")).show(10, truncate = false)
@@ -116,8 +168,29 @@ object Main {
       .orderBy(desc("TotalRevenue"))
     citySales.show(truncate = false)
 
-    // Register the same DataFrame as a temporary view to demonstrate Spark SQL.
+    // Join order-level rows to product-level metrics with both Spark APIs.
+    val productMetrics = productSales.select("ProductName", "UnitsSold", "ProductRevenue")
+    println("\n=== Orders enriched with product metrics (DataFrame join) ===")
+    sales.join(productMetrics, Seq("ProductName"), "inner")
+      .select("OrderID", "ProductName", "Category", "Revenue", "UnitsSold", "ProductRevenue")
+      .show(5, truncate = false)
+
+    // Register temporary views to demonstrate a SQL join and monthly aggregation.
     sales.createOrReplaceTempView("sales")
+    productSales.createOrReplaceTempView("product_performance")
+    println("\n=== Product metrics joined in Spark SQL ===")
+    spark.sql(
+      """
+        |SELECT s.OrderID, s.ProductName, s.Revenue,
+        |       p.UnitsSold, p.ProductRevenue
+        |FROM sales s
+        |INNER JOIN product_performance p
+        |  ON s.ProductName = p.ProductName
+        |ORDER BY s.OrderID
+        |LIMIT 5
+        |""".stripMargin
+    ).show(truncate = false)
+
     println("\n=== Monthly sales trend (Spark SQL) ===")
     val monthlySales = spark.sql(
       """
@@ -133,8 +206,5 @@ object Main {
 
     println("\n=== Product sales performance (revenue descending) ===")
     productSales.orderBy(desc("ProductRevenue"), asc("ProductName")).show(15, truncate = false)
-
-    productSales.unpersist()
-    sales.unpersist()
   }
 }

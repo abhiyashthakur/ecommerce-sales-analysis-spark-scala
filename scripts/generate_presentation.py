@@ -156,8 +156,10 @@ def build_deck():
     prs.slide_width = Inches(SW)
     prs.slide_height = Inches(SH)
     prs.core_properties.title = "E-Commerce Sales Analysis with Apache Spark and Scala"
-    prs.core_properties.subject = "BCA Data Science classroom demo"
-    prs.core_properties.author = "Market Day Demo Project"
+    prs.core_properties.subject = (
+        "BCA Data Science CA-3, 3rd semester, Lovely Professional University"
+    )
+    prs.core_properties.author = "Abhiyash Thakur and Aryan"
     prs.core_properties.keywords = "Apache Spark, Scala, DataFrames, Spark SQL, e-commerce"
 
     # 1. Title
@@ -177,9 +179,9 @@ def build_deck():
              size=20, color=GREEN, italic=True, font=SERIF)
     add_text(slide, "A practical walkthrough from raw order data to sales insights.",
              0.85, 4.35, 6.8, 0.70, size=14, color=MUTED)
-    add_box(slide, 0.85, 5.55, 3.6, 0.48, PALE_ORANGE, radius=True)
-    add_text(slide, "BCA DATA SCIENCE  ·  CA-3", 1.02, 5.64, 3.25, 0.23,
-             size=10, color=GREEN, bold=True)
+    add_box(slide, 0.85, 5.55, 4.35, 0.48, PALE_ORANGE, radius=True)
+    add_text(slide, "LPU  ·  BCA DATA SCIENCE  ·  SEM 3  ·  CA-3  ·  2025",
+             1.02, 5.64, 3.95, 0.23, size=8, color=GREEN, bold=True)
     add_text(slide, "Group members: Abhiyash Thakur (Roll No. 38) · Aryan (Roll No. 23)",
              0.85, 6.32, 7.25, 0.42, size=10, color=MUTED)
     add_notes(slide, "Opening: Introduce the project as a classroom demonstration of using Scala and Apache Spark to analyze a small e-commerce sales dataset. Explain that the presentation includes a separate storefront and a Spark batch analysis.")

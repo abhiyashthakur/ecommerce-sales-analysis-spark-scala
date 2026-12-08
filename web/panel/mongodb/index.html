@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Private MongoDB Atlas administration and coursework report panel.">
+    <title>MongoDB Admin — Market Day</title>
+    <script src="admin.js" defer></script>
+    <style>
+      :root { color-scheme: light; --ink: #232d25; --muted: #73796e; --paper: #fffefa; --green: #314b3b; --line: #e8e7df; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #f7f6f2; color: var(--ink); font: 14px Arial, Helvetica, sans-serif; }
+      main { width: min(1120px, calc(100% - 32px)); margin: auto; padding: 28px 0 60px; }
+      a { color: var(--green); }
+      .top { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+      .eyebrow { color: #8c765e; font-size: 10px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+      h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; }
+      h1 { margin: 8px 0; font-size: clamp(32px, 5vw, 48px); }
+      h2 { margin: 0 0 16px; font-size: 25px; }
+      p { color: var(--muted); line-height: 1.6; }
+      .status { margin: 18px 0; padding: 12px 15px; border-left: 3px solid var(--green); background: #eef0e9; }
+      .status.error { border-color: #b64735; background: #fff0ec; }
+      .metrics, .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+      .metric, section { padding: 20px; border: 1px solid var(--line); background: var(--paper); }
+      .metric strong { display: block; margin-bottom: 6px; color: var(--green); font: 500 26px Georgia, 'Times New Roman', serif; }
+      .metric span, label { color: var(--muted); font-size: 12px; }
+      section { margin-top: 14px; }
+      .grid section { margin-top: 14px; }
+      form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      label { display: grid; gap: 5px; }
+      input { width: 100%; min-width: 0; padding: 10px; border: 1px solid var(--line); background: white; color: var(--ink); }
+      button { min-height: 38px; padding: 8px 12px; border: 0; background: var(--green); color: white; cursor: pointer; }
+      button.secondary { background: #687365; }
+      .wide { grid-column: 1 / -1; }
+      .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+      .records { max-height: 360px; overflow: auto; }
+      pre { margin: 0; overflow: auto; color: #39453a; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+      @media (max-width: 760px) { .metrics, .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="top">
+        <div>
+          <div class="eyebrow">Private presenter panel · MongoDB Atlas</div>
+          <h1>Database admin</h1>
+          <p>CRUD, indexed queries, and live aggregation results for the coursework demo.</p>
+        </div>
+        <a href="/mongodb-dashboard.html">Public dashboard →</a>
+      </div>
+      <div class="status" id="status" role="status" aria-live="polite">Connecting to MongoDB…</div>
+      <div class="metrics">
+        <div class="metric"><strong id="metric-products">—</strong><span>Products</span></div>
+        <div class="metric"><strong id="metric-customers">—</strong><span>Customers</span></div>
+        <div class="metric"><strong id="metric-orders">—</strong><span>Orders</span></div>
+      </div>
+
+      <section>
+        <h2>Live report</h2>
+        <div id="report" class="records"><pre>Loading report…</pre></div>
+      </section>
+
+      <div class="grid">
+        <section>
+          <h2>Add product</h2>
+          <form id="add-product-form">
+            <label>Product ID<input name="product_id" required maxlength="80" placeholder="P200"></label>
+            <label>Name<input name="name" required maxlength="200" placeholder="Desk Lamp"></label>
+            <label>Category<input name="category" required maxlength="80" placeholder="Home"></label>
+            <label>Price<input name="price" required type="number" min="0" step="0.01" placeholder="49.95"></label>
+            <label>Stock<input name="stock" required type="number" min="0" step="1" placeholder="12"></label>
+            <button class="wide" type="submit">Add product</button>
+          </form>
+        </section>
+        <section>
+          <h2>Update or delete product</h2>
+          <form id="update-product-form">
+            <label>Product ID<input name="product_id" required placeholder="P200"></label>
+            <label>Name<input name="name" required maxlength="200"></label>
+            <label>Category<input name="category" required maxlength="80"></label>
+            <label>Price<input name="price" required type="number" min="0" step="0.01"></label>
+            <label>Stock<input name="stock" required type="number" min="0" step="1"></label>
+            <button type="submit">Save changes</button>
+            <button class="secondary" id="delete-product" type="button">Delete by ID</button>
+          </form>
+        </section>
+        <section>
+          <h2>Add customer</h2>
+          <form id="add-customer-form">
+            <label>Customer ID<input name="customer_id" required placeholder="C010"></label>
+            <label>Name<input name="name" required maxlength="200" placeholder="Sam Lee"></label>
+            <label>Email<input name="email" required type="email" maxlength="200" placeholder="sam@example.test"></label>
+            <label>City<input name="city" required maxlength="100" placeholder="Bengaluru"></label>
+            <button class="wide" type="submit">Add customer</button>
+          </form>
+        </section>
+        <section>
+          <h2>Add order</h2>
+          <form id="add-order-form">
+            <label>Order ID<input name="order_id" required placeholder="O2001"></label>
+            <label>Customer ID<input name="customer_id" required placeholder="C010"></label>
+            <label>Product ID<input name="product_id" required placeholder="P100"></label>
+            <label>Quantity<input name="quantity" required type="number" min="1" step="1" value="1"></label>
+            <button class="wide" type="submit">Add order</button>
+          </form>
+        </section>
+        <section class="wide">
+          <h2>Run a query</h2>
+          <div class="actions">
+            <button data-view="products">View products</button>
+            <button data-view="customers">View customers</button>
+            <button data-view="orders">View orders</button>
+            <button data-query="repeat-customers">Find repeat customers</button>
+          </div>
+          <form id="query-form" style="margin-top:12px">
+            <label>Order amount above<input name="amount" type="number" min="0" step="0.01"></label>
+            <button type="button" data-query="orders-above">Find orders</button>
+            <label>Customer ID<input name="customer_id" placeholder="C001"></label>
+            <button type="button" data-query="orders-by-customer">Orders by customer</button>
+            <label>Product category<input name="category" placeholder="Home"></label>
+            <button type="button" data-query="products-by-category">Products by category</button>
+          </form>
+        </section>
+      </div>
+
+      <section>
+        <h2 id="records-title">Records</h2>
+        <div class="records" id="records"><pre>Select a collection or query.</pre></div>
+      </section>
+      <p>Demo only: use synthetic records. Checkout/payments are disabled; the API binds to localhost and is protected at Nginx by panel authentication.</p>
+    </main>
+  </body>
+</html>

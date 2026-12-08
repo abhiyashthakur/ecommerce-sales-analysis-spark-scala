@@ -1,20 +1,21 @@
-const products = [
-  { id: 'mug', name: 'Sunday Ceramic Mug', category: 'Home', price: 24, icon: '☕', color: '#eee1ce', badge: 'Bestseller' },
-  { id: 'tote', name: 'Market Day Canvas Tote', category: 'Accessories', price: 28, icon: '👜', color: '#e8d9bd', badge: 'Good for gifting' },
-  { id: 'vase', name: 'Little Sunshine Vase', category: 'Home', price: 36, icon: '🏺', color: '#e8d7ce', badge: 'Just arrived' },
+let products = [
+  { id: 'mug', name: 'Sunday Ceramic Mug', category: 'Home', price: 24, icon: '☕', color: '#eee1ce', badge: 'Sample item' },
+  { id: 'tote', name: 'Market Day Canvas Tote', category: 'Accessories', price: 28, icon: '👜', color: '#e8d9bd', badge: 'Demo product' },
+  { id: 'vase', name: 'Little Sunshine Vase', category: 'Home', price: 36, icon: '🏺', color: '#e8d7ce', badge: 'Sample item' },
   { id: 'plant', name: 'Happy Place Plant Pot', category: 'Home', price: 32, icon: '🪴', color: '#d9e2d4', badge: '' },
   { id: 'notebook', name: 'A Fresh Start Notebook', category: 'Stationery', price: 18, icon: '📔', color: '#e4dfeb', badge: '' },
-  { id: 'candle', name: 'Slow Morning Candle', category: 'Home', price: 30, icon: '🕯️', color: '#f0e1c7', badge: 'Bestseller' },
+  { id: 'candle', name: 'Slow Morning Candle', category: 'Home', price: 30, icon: '🕯️', color: '#f0e1c7', badge: 'Demo product' },
   { id: 'scarf', name: 'Sunday Stroll Scarf', category: 'Accessories', price: 42, icon: '🧣', color: '#e9d8d1', badge: '' },
   { id: 'bowl', name: 'Little Joy Serving Bowl', category: 'Home', price: 34, icon: '🥣', color: '#dce4e4', badge: 'Small batch' }
 ];
 
-const categories = ['Everything', ...new Set(products.map((product) => product.category))];
+let categories = ['Everything', ...new Set(products.map((product) => product.category))];
 const productGrid = document.querySelector('#product-grid');
 const filters = document.querySelector('#category-filters');
 const searchInput = document.querySelector('#product-search');
 const sortSelect = document.querySelector('#sort-products');
 const resultCount = document.querySelector('#result-count');
+const catalogStatus = document.querySelector('#catalog-status');
 const emptyState = document.querySelector('#empty-state');
 const cartDrawer = document.querySelector('#cart-drawer');
 const cartOverlay = document.querySelector('#cart-overlay');
@@ -71,6 +72,42 @@ function renderFilters() {
     });
     filters.append(button);
   });
+}
+
+async function loadMongoCatalog() {
+  try {
+    const response = await fetch('/api/mongodb/products', { cache: 'no-store' });
+    if (!response.ok) throw new Error(`Catalog API returned HTTP ${response.status}`);
+    const payload = await response.json();
+    if (!Array.isArray(payload.data)) throw new Error('Catalog response has no product list.');
+
+    const colors = ['#eee1ce', '#e8d9bd', '#e8d7ce', '#d9e2d4', '#e4dfeb'];
+    const icons = ['✳', '👜', '☕', '🏺', '🪴', '📔'];
+    products = payload.data.map((product, index) => ({
+      id: product.product_id,
+      name: product.name,
+      category: product.category,
+      price: Number(product.price),
+      icon: icons[index % icons.length],
+      color: colors[index % colors.length],
+      badge: 'Atlas catalog'
+    })).filter((product) =>
+      typeof product.id === 'string' &&
+      typeof product.name === 'string' &&
+      typeof product.category === 'string' &&
+      Number.isFinite(product.price) &&
+      product.price >= 0
+    );
+    categories = ['Everything', ...new Set(products.map((product) => product.category))];
+    cart = loadCart();
+    catalogStatus.textContent = `Live MongoDB Atlas catalogue · ${products.length} products`;
+    renderFilters();
+    renderProducts();
+    renderCart();
+  } catch (error) {
+    console.error('Could not load live MongoDB catalog:', error);
+    catalogStatus.textContent = 'MongoDB catalogue unavailable · showing sample products.';
+  }
 }
 
 function renderProducts() {
@@ -155,7 +192,7 @@ function changeQuantity(id, amount) {
   else cart[id] = nextQuantity;
   saveCart();
   renderCart();
-  if (amount > 0) showToast(`${products.find((product) => product.id === id).name} added to your bag.`);
+  if (amount > 0) showToast(`${products.find((product) => product.id === id).name} added to your demo bag.`);
 }
 
 function renderCart() {
@@ -250,7 +287,7 @@ document.querySelector('#close-cart').addEventListener('click', () => setCartOpe
 document.querySelector('#keep-shopping').addEventListener('click', () => setCartOpen(false));
 cartOverlay.addEventListener('click', () => setCartOpen(false));
 document.querySelector('#checkout-button').addEventListener('click', () => {
-  showToast('Demo only — checkout and payment are not enabled.');
+  showToast('Coursework demo only — checkout and payment are not enabled.');
 });
 document.querySelectorAll('[data-nav-category]').forEach((link) => {
   link.addEventListener('click', () => {
@@ -267,3 +304,4 @@ document.querySelector('#year').textContent = String(new Date().getFullYear());
 renderFilters();
 renderProducts();
 renderCart();
+loadMongoCatalog();
