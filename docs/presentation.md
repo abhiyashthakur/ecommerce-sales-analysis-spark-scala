@@ -1,153 +1,95 @@
-# 13-Slide Presentation: 5–7 Minutes
+# CAB303 MongoDB Presentation: 6–8 Minutes
 
-Suggested pace: approximately 25–30 seconds per slide, with extra time for
-results and practical demonstrations. All sales figures are computed from the
-synthetic included dataset. Make clear that the website, dataset, and optional
-Spark practicals are separate parts of the coursework demo.
+This speaking guide follows the eight-slide deck in
+[`cab303-mongodb-presentation.pptx`](cab303-mongodb-presentation.pptx). The
+included records are synthetic. Dashboard values are live; figures on slide 6
+describe the deterministic sample dataset.
 
-## Slide 1 — Title (15 seconds)
+## Slide 1 — MongoDB E-Commerce Sales Demo (30 seconds)
 
-**E-Commerce Sales Analysis using Apache Spark and Scala**<br>
-BCA (Data Science) | CA-3<br>
-3rd Semester · Lovely Professional University<br>
-Abhiyash Thakur (38) · Aryan (23) · BCA commenced 2025
+Introduce the e-commerce project and its CAB303 goals: MongoDB data modeling,
+CRUD, queries, indexes, and aggregation. MongoDB Atlas stores the data, and
+Scala with the official MongoDB driver implements the operations and reports.
 
-**Speaker note:** This coursework combines a fictional storefront with a
-separate set of Apache Spark and Scala learning exercises.
+## Slide 2 — A live Atlas-backed app (45 seconds)
 
-## Slide 2 — Introduction (25 seconds)
+Trace the flow: browser → Nginx → Scala API → MongoDB Atlas. The public site
+reads the catalogue and anonymized summary metrics. The admin panel and all
+write operations require authentication. The API listens only on localhost,
+and the Atlas URI remains server-side.
 
-- E-commerce order records reveal what sells and where revenue comes from.
-- This project analyzes 300 fictional order records from 2024.
-- Apache Spark DataFrames and Spark SQL perform the sales analysis.
-- Separate commands demonstrate RDDs, streaming, MLlib, and GraphX.
+## Slide 3 — Data model (60 seconds)
 
-**Speaker note:** The project is a small local demonstration of techniques
-that also apply to larger distributed datasets.
+Describe the three collections:
 
-## Slide 3 — Problem Statement (25 seconds)
+- `products`: unique `product_id`, category, stock, and Decimal128 price.
+- `customers`: unique `customer_id` and an embedded address.
+- `orders`: customer/product references plus embedded purchase-time snapshots.
 
-- Manually summarizing transaction rows is slow and error-prone.
-- Businesses need repeatable answers by product, category, location, and month.
-- The goal is to create a clear, reproducible analytics pipeline.
+Explain the tradeoff: references connect independently managed records, while
+embedding bounded, commonly read data keeps it with the order. The item
+snapshot also preserves its purchase-time name and price if a product changes.
 
-**Speaker note:** The project converts a CSV into useful, sortable measures.
+## Slide 4 — Live data flow (45 seconds)
 
-## Slide 4 — Objectives (25 seconds)
+Explain that the server reads the MongoDB URI privately, connects with the
+Scala driver, then performs CRUD and indexed queries. MongoDB aggregation
+pipelines produce reports. Public routes return catalogue data and aggregate
+metrics; customer/order details and writes stay behind authentication.
 
-- Load the CSV with a defined schema and inspect records.
-- Calculate revenue, distinct orders, and average order revenue.
-- Rank products and summarize categories, cities, and monthly sales.
-- Explain Spark transformations, actions, and SQL.
+## Slide 5 — Scala aggregation example (60 seconds)
 
-## Slide 5 — Technology Stack (25 seconds)
+Walk through the code: unwind the order `items`, group them by category, and
+sum quantities and line revenue. MongoDB executes the pipeline server-side.
+Mention Decimal128 for monetary values and the embedded order snapshot.
 
-- **Apache Spark 3.5.1** — local distributed data processing engine
-- **Spark SQL / DataFrames** — structured transformations and aggregations
-- **Spark MLlib** — product-metric clustering practical
-- **GraphX** — small graph PageRank practical
-- **Scala 2.12.18** — JVM language used for the application
-- **SBT 1.9.9** — dependency management and build
-- **IntelliJ IDEA** — optional SBT project import and editing
+## Slide 6 — Sample results (45 seconds)
 
-## Slide 6 — Dataset Overview (30 seconds)
+The seed data contains 4 products, 3 customers, and 8 orders totaling **$400**.
+A Fresh Start Notebook leads with 6 units. Home has the highest category
+revenue at **$180**, and March is the strongest month at **$172**. Clarify that
+the dashboard reads current Atlas data; these slide figures summarize the
+included seed dataset.
 
-- 300 order lines · 300 unique orders · 12 months in 2024
-- 15 products · 5 categories · 10 Indian cities
-- Columns: order/date/customer/product/category/quantity/price/revenue/city
-- Synthetic, deterministic data; line revenue = quantity × unit price
+## Slide 7 — Live demo (about 2 minutes)
 
-**Speaker note:** This teaching sample has one line per order, a simplifying
-assumption that is called out in the report.
+1. Open the public storefront and show the Atlas-loaded catalogue.
+2. Open the dashboard and point out revenue, category, monthly, and top-product results.
+3. Sign in to `/panel/mongodb/`.
+4. Add a temporary product, update it, and delete it.
+5. View records and run the order-amount or repeat-customer query.
 
-## Slide 7 — Architecture (30 seconds)
+Do not show `.env`, the Atlas URI, credentials, or private customer details.
+The shopping bag is browser-local; checkout and payments are disabled. If the
+live demo fails, explain the intended flow without claiming an operation worked.
 
-**CSV → Spark Session → DataFrame + SQL sales analysis → Results**
+## Slide 8 — Takeaways (30 seconds)
 
-Separate practicals use RDD word count, a synthetic rate stream, MLlib K-means,
-and GraphX PageRank.
+Summarize document modeling, CRUD, indexed queries, and aggregation. State that
+the records are synthetic and that Spark remains an optional, separate CSV
+analysis module rather than an Atlas connector. Invite questions.
 
-Place `docs/architecture.svg` on this slide.
+## Questions to prepare for
 
-**Speaker note:** The SVG shows the primary batch workflow. The other practicals
-are separate entry points; the static storefront and its browser-local cart do
-not feed the Spark analysis.
+**Why embed order items?** The order is commonly read with its line items, and
+the snapshot preserves the product details and price at purchase time.
 
-## Slide 8 — Methodology (30 seconds)
+**Why reference customers?** Customers are managed independently and can have
+many orders; a stable ID avoids copying the full customer document into every
+order.
 
-1. Read headered CSV using an explicit schema.
-2. Parse dates, filter invalid rows, cache prepared data.
-3. Group and aggregate by product, category, city, and month.
-4. Sort results and display concise tables.
+**Why use Decimal128?** It represents decimal monetary values without the
+binary floating-point rounding behavior of a `double`.
 
-**Speaker note:** `groupBy` and `agg` are transformations; `show`, `count`,
-and `first` are actions that trigger Spark execution.
+**Which indexes are used?** Unique indexes on product, customer, and order IDs;
+regular indexes on product category and order customer/date fields.
 
-## Slide 9 — Code Highlights (35 seconds)
+**What is an aggregation pipeline?** A sequence of server-side stages. This
+project uses stages such as `$unwind`, `$group`, `$lookup`, `$project`, `$sort`,
+and `$limit` for its reports.
 
-```scala
-val productSales = sales.groupBy("ProductName")
-  .agg(
-    sum("Quantity").as("UnitsSold"),
-    sum("Revenue").as("ProductRevenue")
-  )
+**Is this a real shop?** No. Data is synthetic, checkout is disabled, and
+administrative writes require authentication.
 
-sales.createOrReplaceTempView("sales")
-spark.sql("SELECT ... FROM sales s JOIN product_performance p ...")
-
-lines.flatMap(_.split("\\W+"))
-  .map(word => (word, 1))
-  .reduceByKey(_ + _)
-  .saveAsTextFile("target/word-count-...")
-```
-
-**Speaker note:** The DataFrame API handles the product ranking; a temporary
-view supports monthly aggregation and a join. The RDD example shows
-transformations and count/save/collect actions on a separate, fixed text sample.
-
-## Slide 10 — Analysis Results (45 seconds)
-
-| Measure | Result |
-|---|---:|
-| Total revenue | $23,632.50 |
-| Orders | 300 |
-| Average revenue/order | $78.78 |
-| Highest-revenue product | Running Shoes — $3,996.00 |
-| Top category | Electronics — $8,983.10 |
-| Top city | Ahmedabad — $3,904.22 |
-| Highest month | Oct 2024 — $2,625.19 |
-
-**Speaker note:** The unit-sales leader is Wireless Mouse (55 units), whereas
-Running Shoes leads revenue. Use the top-product and monthly CSV tables for
-legible screenshots.
-
-## Slide 11 — Beyond the sales table (35 seconds)
-
-- **RDD:** word count with `flatMap`, `filter`, `map`, `reduceByKey`, `count`,
-  `saveAsTextFile`, and `collect`.
-- **Structured Streaming:** five-second synthetic rate-source window demo with
-  checkpointing.
-- **MLlib:** K-means on standardized product units and revenue.
-- **GraphX:** PageRank on a toy product/category graph.
-
-**Speaker note:** These are bounded educational examples, not live systems or
-business recommendations. Cluster deployment and Airflow scheduling are
-documented options, not deployed services.
-
-## Slide 12 — Conclusion and limitations (25 seconds)
-
-- The sales pipeline produces repeatable summaries from a synthetic CSV.
-- DataFrames, SQL, RDDs, streaming, MLlib, and GraphX show different Spark APIs.
-- The main analysis runs locally; cluster deployment is documented but untested.
-- The storefront cart is browser-local and never supplies data to Spark.
-- Future improvements: multi-line orders, real streaming input, charts, and
-  tested cluster deployment.
-
-## Slide 13 — Thank You (10 seconds)
-
-**Thank You**<br>
-Questions?
-
-**Speaker note:** I welcome your questions about the data, Spark workflow, or
-the results. The project was completed collaboratively by Abhiyash Thakur and
-Aryan.
+For the detailed presenter checklist and backup commands, see
+[`cab303-presentation-guide.md`](cab303-presentation-guide.md).
